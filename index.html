@@ -40,14 +40,14 @@ h1 span{color:var(--gold)}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff9a4a);transition:width .25s}
 .timer{height:4px;background:#ffffff10;border-radius:4px;overflow:hidden;margin-bottom:10px}
 .timer i{display:block;height:100%;width:100%;background:var(--good)}
-.stage{position:relative;background:var(--paper);border-radius:20px;box-shadow:0 8px 30px #0006;flex:1;min-height:180px;max-height:300px;display:grid;place-items:center;overflow:hidden}
+.stage{position:relative;background:var(--paper);border-radius:20px;box-shadow:0 8px 30px #0006;flex:1;min-height:170px;max-height:260px;display:grid;place-items:center;overflow:hidden}
 .stage svg{width:100%;height:100%}
 .stage.good{animation:good .35s}
 .stage.bad{animation:shake .35s}
 @keyframes good{50%{box-shadow:0 0 0 6px var(--good),0 8px 30px #0006}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.msg{height:34px;display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--dim)}
-.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:clamp(130px,24vh,190px);margin-bottom:12px;position:relative}
+.msg{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.3;color:var(--dim);padding:4px 0}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:clamp(150px,30vh,240px);margin-bottom:14px;position:relative}
 .key{background:linear-gradient(#fffdf7,#ece3d0);border:0;border-radius:0 0 12px 12px;box-shadow:inset 0 -6px 0 #d6c9ad,0 3px 0 #0005;color:#2a1d4a;font:800 22px system-ui;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
 .key:active,.key.hit{transform:translateY(3px);box-shadow:inset 0 -2px 0 #d6c9ad}
 .key.ok{background:linear-gradient(#c8ffe3,var(--good))}
@@ -81,8 +81,9 @@ h1 span{color:var(--gold)}
   <section class="screen on" id="home">
     <h1>Clef <span>Rush</span></h1>
     <p class="sub">Learn to read music, one note at a time. <span id="totalStars"></span></p>
+    <button class="lv" id="blitzBtn" style="background:linear-gradient(90deg,#ff9a4a,#ffcf4a);color:#2a1d4a;margin-bottom:10px"><div class="n" style="background:#0002">⚡</div><div><b>60-second Blitz</b><small style="color:#2a1d4a99">Every note you've unlocked. Beat your best!</small></div><div class="st" style="color:#2a1d4a" id="blitzBest"></div></button>
     <div class="levels" id="levels"></div>
-    <div class="foot">Sound on 🔊 &nbsp;·&nbsp; Streak: <b id="dayStreak">0</b> days</div>
+    <div class="foot">Sound on 🔊 &nbsp;·&nbsp; Streak: <b id="dayStreak">0</b> 🔥</div>
   </section>
 
   <!-- LEARN -->
@@ -165,7 +166,8 @@ const LEVELS=[
   x:'Same mix, but the piano keys have no letters. Find the note on the keyboard by feel: C is just left of the two black keys.',nolabel:true},
 ];
 LEVELS[8].n=LEVELS[9].n=null;
-const pool=(lv)=> lv.c==='mix' ? [...range('C4','A5').map(n=>['treble',n]),...range('E2','C4').map(n=>['bass',n])] : lv.n.map(n=>[lv.c,n]);
+const BLITZ={t:'Blitz',blitz:true,c:'mix'};
+const pool=(lv)=> lv.blitz ? [...new Map(LEVELS.filter((x,i)=>!x.blitz&&unlocked(i)).flatMap(pool).map(q=>[q.join(),q])).values()] : lv.c==='mix' ? [...range('C4','A5').map(n=>['treble',n]),...range('E2','C4').map(n=>['bass',n])] : lv.n.map(n=>[lv.c,n]);
 
 // ---------- save ----------
 const S=JSON.parse(localStorage.getItem('clefrush')||'{}');
@@ -211,7 +213,7 @@ function renderHome(){
   LEVELS.forEach((lv,i)=>{const st=S.stars[i]||0;tot+=st;const b=document.createElement('button');b.className='lv'+(unlocked(i)?'':' locked');
     b.innerHTML=`<div class="n">${unlocked(i)?i+1:'🔒'}</div><div><b>${lv.t}</b><small>${lv.c==='mix'?'Both clefs':lv.c==='treble'?'Treble clef':'Bass clef'}</small></div><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>`;
     b.onclick=()=>{if(unlocked(i))openLearn(i);else{buzz(30);b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],200)}};box.appendChild(b)});
-  $('totalStars').textContent=`★ ${tot}/30`; $('dayStreak').textContent=streak();
+  $('totalStars').textContent=`★ ${tot}/30`; $('blitzBest').textContent=S.blitz?('Best '+S.blitz):''; $('dayStreak').textContent=streak();
 }
 
 let cur=0;
@@ -229,17 +231,17 @@ L.forEach((l,i)=>{const k=document.createElement('button');k.className='key';k.d
 
 // ---------- game ----------
 const ROUND=20; let G=null, tmr=null;
-function pick(){const p=pool(LEVELS[cur]);let w=p.map(([c,n])=>1+(S.miss[c+n]||0)*1.5);
+function pick(){const p=pool(cur==='blitz'?BLITZ:LEVELS[cur]);let w=p.map(([c,n])=>1+(S.miss[c+n]||0)*1.5);
   for(let t=0;t<6;t++){let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while((r-=w[i])>0)i++;const q=p[i];if(!G.last||q[1]!==G.last[1]||p.length<3)return q;}return p[0];}
-function startGame(i){cur=i;G={i,q:0,ok:0,lives:3,score:0,combo:0,best:0,miss:0,lock:false,last:null};
-  keys.classList.toggle('nolabel',!!LEVELS[i].nolabel);markDay();go('play');next();}
-function hud(){$('hearts').textContent='❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives);$('score').textContent=G.score;
-  $('combo').textContent=G.combo>=3?`x${mult()}🔥`:'';$('prog').style.width=(G.q/ROUND*100)+'%';}
+function startGame(i){cur=i;G={blitz:i==='blitz',end:performance.now()+60000,i,q:0,ok:0,lives:3,score:0,combo:0,best:0,miss:0,lock:false,last:null};
+  keys.classList.toggle('nolabel',!G.blitz&&!!LEVELS[i].nolabel);markDay();go('play');next();}
+function hud(){$('hearts').textContent=G.blitz?'⚡ '+Math.max(0,Math.ceil((G.end-performance.now())/1000))+'s':'❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives);$('score').textContent=G.score;
+  $('combo').textContent=G.combo>=3?`x${mult()}🔥`:'';$('prog').style.width=(G.blitz?(1-(G.end-performance.now())/60000):G.q/ROUND)*100+'%';}
 const mult=()=>G.combo>=12?4:G.combo>=7?3:G.combo>=3?2:1;
-function next(){if(G.q>=ROUND||G.lives<=0)return finish();G.last=pick();G.lock=false;const[c,n]=G.last;
+function next(){if(G.blitz?performance.now()>=G.end:(G.q>=ROUND||G.lives<=0))return finish();G.last=pick();G.lock=false;const[c,n]=G.last;
   $('stage').innerHTML=staffSVG(c,[n]);$('msg').textContent=G.q===0?'What note is this? Tap the key.':'';keys.querySelectorAll('.key').forEach(k=>k.classList.remove('ok','no'));hud();
-  const T=Math.max(3500,8000-G.combo*350);G.t0=performance.now();G.T=T;clearInterval(tmr);
-  const bar=$('timer');tmr=setInterval(()=>{const f=1-(performance.now()-G.t0)/T;bar.style.width=Math.max(0,f*100)+'%';bar.style.background=f<.3?'var(--bad)':'var(--good)';if(f<=0){clearInterval(tmr);answer(null)}},50);}
+  const T=G.blitz?Math.max(0,G.end-performance.now()):Math.max(3500,8000-G.combo*350);G.t0=performance.now();G.T=T;clearInterval(tmr);
+  const bar=$('timer');tmr=setInterval(()=>{const f=1-(performance.now()-G.t0)/T;bar.style.width=Math.max(0,f*100)+'%';bar.style.background=f<.3?'var(--bad)':'var(--good)';if(G.blitz)hud();if(f<=0){clearInterval(tmr);if(G.blitz){G.lock=true;finish()}else answer(null)}},50);}
 function answer(l,k){if(!G||G.lock)return;const[c,n]=G.last,right=n[0];G.lock=true;clearInterval(tmr);G.q++;
   const st=$('stage');st.classList.remove('good','bad');void st.offsetWidth;
   if(l===right){G.combo++;G.best=Math.max(G.best,G.combo);G.ok++;const speed=Math.max(0,1-(performance.now()-G.t0)/G.T);const pts=Math.round((10+20*speed)*mult());G.score+=pts;
@@ -247,17 +249,20 @@ function answer(l,k){if(!G||G.lock)return;const[c,n]=G.last,right=n[0];G.lock=tr
     st.innerHTML=staffSVG(c,[n],{color:['#1e9e63'],reveal:right});popText('+'+pts,st);
     $('msg').textContent=G.combo===3?'Combo x2! 🔥':G.combo===7?'x3! On fire!':G.combo===12?'x4!! Maestro!':['Nice!','Yes!','Got it!','Sweet!','👌'][G.q%5];
     if(G.combo>0&&G.combo%5===0)setTimeout(()=>chord([60,64,67,72].map(m=>m+(G.combo%10?0:5))),150);
-    setTimeout(next,520);}
-  else{G.combo=0;G.lives--;G.miss++;S.miss[c+n]=(S.miss[c+n]||0)+2;k&&k.classList.add('no');keys.querySelector(`[data-l="${right}"]`).classList.add('ok');
+    setTimeout(next,G.blitz?260:520);}
+  else{G.combo=0;if(G.blitz)G.end-=3000;else G.lives--;G.miss++;S.miss[c+n]=(S.miss[c+n]||0)+2;k&&k.classList.add('no');keys.querySelector(`[data-l="${right}"]`).classList.add('ok');
     st.classList.add('bad');tone(40,.25,'sawtooth',.12);setTimeout(()=>tone(midi(dnum(n))),280);buzz([60,40,60]);
-    st.innerHTML=staffSVG(c,[n],{color:['#d63a55'],reveal:right});$('msg').innerHTML=l?`That was <b style="color:var(--gold)">${right}</b> — ${hint(c,n)}`:`Too slow! It was <b style="color:var(--gold)">${right}</b>`;
-    setTimeout(next,1700);}
+    st.innerHTML=staffSVG(c,[n],{color:['#d63a55'],reveal:right});$('msg').innerHTML=l?`<span>That was <b style="color:var(--gold)">${right}</b> — ${hint(c,n)}</span>`:`<span>Too slow! It was <b style="color:var(--gold)">${right}</b></span>`;
+    setTimeout(next,G.blitz?900:1700);}
   save();hud();}
-function hint(c,n){const d=dnum(n)-BASE[c];if(d<0||d>8)return 'ledger line note';const line=d%2===0,i=Math.floor(d/2);
+function hint(c,n){const d=dnum(n)-BASE[c],bot=c==='treble'?'E':'G',top=c==='treble'?'F':'A';
+  if(n==='C4')return 'Middle C';if(d<0)return `${-d===1?'one step':(-d)+' steps'} below the bottom line (${bot})`;if(d>8)return `${d-8===1?'one step':(d-8)+' steps'} above the top line (${top})`;const line=d%2===0,i=Math.floor(d/2);
   if(c==='treble')return line?`line ${i+1} of E G B D F`:`space ${i+1} of F A C E`;return line?`line ${i+1} of G B D F A`:`space ${i+1} of A C E G`;}
 function popText(t,el){const p=document.createElement('div');p.className='pop';p.textContent=t;p.style.left='58%';p.style.top='30%';el.appendChild(p);}
 $('quit').onclick=()=>{clearInterval(tmr);G=null;go('home')};
-function finish(){clearInterval(tmr);const acc=G.ok/Math.max(1,G.q);const stars=G.lives<=0?0:G.miss===0?3:G.miss===1?2:1;
+function finish(){clearInterval(tmr);
+  if(G.blitz){const nb=G.score>(S.blitz||0);if(nb)S.blitz=G.score;save();$('rTitle').textContent=nb?'New best! ⚡':'Time!';$('rStars').textContent=G.score;
+    $('rText').innerHTML=`${G.ok} notes right · best combo ${G.best}${nb?'':'<br>Best: '+S.blitz}`;$('nextBtn').style.display='none';chord([60,64,67,72]);buzz([20,40,60]);return go('result');}const acc=G.ok/Math.max(1,G.q);const stars=G.lives<=0?0:G.miss===0?3:G.miss===1?2:1;
   const prev=S.stars[G.i]||0;if(stars>prev)S.stars[G.i]=stars;save();
   $('rTitle').textContent=stars?(stars===3?'Perfect! 🎉':'Level cleared!'):'Out of hearts 💔';
   $('rStars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
@@ -265,8 +270,10 @@ function finish(){clearInterval(tmr);const acc=G.ok/Math.max(1,G.q);const stars=
   const nx=G.i+1<LEVELS.length&&unlocked(G.i+1);$('nextBtn').style.display=nx?'block':'none';
   if(stars){chord([60,64,67,72,76]);buzz([20,40,20,40,60]);}go('result');}
 $('againBtn').onclick=()=>startGame(cur);
+$('blitzBtn').onclick=()=>startGame('blitz');
 $('nextBtn').onclick=()=>openLearn(cur+1);
 
+document.addEventListener('visibilitychange',()=>{if(!G||!document.getElementById('play').classList.contains('on'))return;if(document.hidden)G.hid=performance.now();else if(G.hid){const d=performance.now()-G.hid;G.t0+=d;G.end+=d;G.hid=0}});
 renderHome();
 
 // ---------- install card ----------
