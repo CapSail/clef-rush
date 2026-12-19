@@ -193,13 +193,18 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-backg
 }
 .theme-green{--bg:#0c1f17;--bg2:#13301f;--card:#16392a;--card2:#1e4a36;--dim:#a8d5bd;--glow:#2c8a5a;--sky:#7fe3b4}
 .theme-green .lv[data-c=treble] .n{background:linear-gradient(145deg,#9ff0c8,#3fbf86)}
+.theme-purple{--bg:#1a0b33;--bg2:#2a1252;--card:#33166a;--card2:#42208a;--dim:#d2b8ff;--glow:#8a3cff;--sky:#d49bff}
+.theme-purple .lv[data-c=treble] .n{background:linear-gradient(145deg,#e0a8ff,#a855f7)}
+.theme-purple .lv[data-c=bass] .n{background:linear-gradient(145deg,#c4b5fd,#7c3aed)}
+.pcard.p{background:linear-gradient(135deg,#a855f7,#3b0f7a)}
 .theme-autumn{--bg:#241109;--bg2:#3a1a0d;--card:#45200f;--card2:#582a14;--dim:#ecc6a2;--glow:#b8471a;--sky:#ffb36b;--good:#8fe36b}
 .theme-autumn .lv[data-c=treble] .n{background:linear-gradient(145deg,#ffd27a,#e8892c)}
 .theme-autumn .lv[data-c=bass] .n{background:linear-gradient(145deg,#ff9e7a,#c9502a)}
 .theme-autumn .lv[data-c=mix] .n{background:linear-gradient(145deg,#f3e07a,#b5a02a)}
 .who{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:var(--line);border:0;color:var(--ink);border-radius:99px;padding:7px 12px 7px 8px;font-weight:800;font-size:14px;max-width:100%}
 .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pick{display:grid;gap:14px;margin:auto 0}
+.pick{display:grid;gap:12px;margin:auto 0;overflow:auto;padding:6px 0}
+.pcard{padding:18px 20px!important}
 .pcard{display:flex;align-items:center;gap:16px;border:0;border-radius:24px;padding:22px 20px;color:#fff;text-align:left;font-weight:900;font-size:22px;box-shadow:0 6px 0 #0006,0 16px 40px #0005}
 .pcard .pe{font-size:44px}
 .pcard small{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:2px}
@@ -253,6 +258,7 @@ body:not([data-screen=home]):not([data-screen=whoScreen]) #install{display:none!
       <p class="tag" style="text-align:center;margin-bottom:6px">Each player keeps their own progress.</p>
       <button class="pcard g" data-p="p1"><div class="pe">🌿</div><div><span class="pn"></span><small>Green theme</small></div></button>
       <button class="pcard a" data-p="p2"><div class="pe">🍂</div><div><span class="pn"></span><small>Autumn theme</small></div></button>
+      <button class="pcard p" data-p="p3"><div class="pe">🔮</div><div><span class="pn"></span><small>Purple theme</small></div></button>
       <div class="row"><button class="btn ghost" id="bkBtn" style="font-size:14px">💾 Save backup</button><button class="btn ghost" id="rsBtn" style="font-size:14px">📥 Restore</button></div>
       <p class="tag" style="text-align:center;font-size:12px">Progress saves on this phone after every note. Install the app and make a backup now and then to keep it extra safe.</p>
     </div>
@@ -398,7 +404,7 @@ function pool(lv){
 }
 
 // ================= save =================
-const PROF={p1:{icon:'🌿',theme:'green'},p2:{icon:'🍂',theme:'autumn'}};
+const PROF={p1:{icon:'🌿',theme:'green'},p2:{icon:'🍂',theme:'autumn'},p3:{icon:'🔮',theme:'purple'}};
 let WHO=localStorage.getItem('clefrush_who'),S={};
 const NAMES=(()=>{try{return JSON.parse(localStorage.getItem('clefrush_names')||'{}')}catch(e){return{}}})();
 // one-time move of progress from before profiles existed into player 1
@@ -406,7 +412,7 @@ try{if(localStorage.getItem('clefrush')&&!localStorage.getItem('clefrush_p1')){l
 function loadProfile(p){WHO=p;try{localStorage.setItem('clefrush_who',p)}catch(e){}
   try{S=JSON.parse(localStorage.getItem('clefrush_'+p)||'{}')}catch(e){S={}}
   if(typeof S!=='object'||!S)S={};S.stars=S.stars||{};S.miss=S.miss||{};S.days=Array.isArray(S.days)?S.days:[];S.xp=+S.xp||0;S.total=+S.total||0;S.srs=(S.srs&&typeof S.srs==='object')?S.srs:{};
-  document.body.className='theme-'+PROF[p].theme;document.querySelector('meta[name=theme-color]').content=PROF[p].theme==='green'?'#0c1f17':'#241109'}
+  document.body.className='theme-'+PROF[p].theme;document.querySelector('meta[name=theme-color]').content={green:'#0c1f17',autumn:'#241109',purple:'#1a0b33'}[PROF[p].theme]}
 const save=()=>{if(!WHO)return;try{S.saved=Date.now();localStorage.setItem('clefrush_'+WHO,JSON.stringify(S))}catch(e){}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
