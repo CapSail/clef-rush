@@ -207,6 +207,37 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-backg
 .pcard.a{background:linear-gradient(135deg,#d9692a,#7a2e12)}
 .pcard:active{transform:translateY(4px)}
 body:not([data-screen=home]):not([data-screen=whoScreen]) #install{display:none!important}
+.school{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:var(--r);padding:14px 16px;color:var(--ink);text-align:left;margin-bottom:18px;
+  background:linear-gradient(110deg,var(--card2),var(--card));border:1px solid #ffffff18;box-shadow:0 5px 0 #0005}
+.school .bi{width:46px;height:46px;border-radius:14px;background:#ffffff14;display:grid;place-items:center;font-size:26px;flex:none}
+.school b{font-size:18px;font-weight:900;display:block}.school small{color:var(--dim)}
+.school .bb{margin-left:auto;font-weight:900;color:var(--gold);flex:none}
+.topics{display:grid;gap:10px;padding-bottom:16px}
+.topic{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #ffffff12;border-radius:18px;padding:12px 14px;color:var(--ink);text-align:left;box-shadow:0 4px 0 #0005}
+.topic .ti{font-size:26px;width:40px;text-align:center;flex:none}
+.topic b{display:block;font-size:15.5px;font-weight:800}.topic small{color:var(--dim);font-size:12.5px}
+.topic .ck{margin-left:auto;font-size:18px;flex:none}
+.reader{flex:1;overflow:auto;padding:2px 2px 20px;scrollbar-width:none}
+.reader::-webkit-scrollbar{display:none}
+.reader h2{font-size:26px;font-weight:900;margin:4px 0 2px}
+.reader .kicker{margin-top:4px}
+.reader p,.reader li{color:#e6dcf7;line-height:1.6;font-size:15.5px}
+.reader b{color:var(--ink)}
+.reader ul{padding-left:20px;margin:6px 0}
+.reader .fig{background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:16px;margin:12px 0;padding:6px;color:var(--inkd)}
+.reader .fig svg{width:100%;display:block}
+.reader .cap{font-size:12.5px;color:#6b5a8a;text-align:center;padding:0 6px 4px}
+.reader .fun{background:#ffcf4a1c;border:1px solid #ffcf4a44;border-radius:14px;padding:10px 12px;margin:12px 0;font-size:14.5px;line-height:1.5;color:#ffe9b0}
+.hear{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;background:var(--gold);color:var(--inkd);font-weight:900;font-size:14px;padding:8px 14px;margin:4px 4px 4px 0;box-shadow:0 3px 0 #b5861c}
+.hear:active{transform:translateY(2px);box-shadow:none}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.tbl td{padding:7px 6px;border-bottom:1px solid #ffffff14;color:#e6dcf7;vertical-align:top}
+.tbl td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
+.quiz{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #ffffff18;border-radius:18px;padding:14px;margin-top:16px}
+.quiz .qq{font-weight:900;font-size:16px;margin-bottom:10px}
+.quiz button{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:12px;margin:6px 0;background:#ffffff12;color:var(--ink);font-weight:700;font-size:15px}
+.quiz button.ok{background:var(--good);color:var(--inkd)}.quiz button.no{background:var(--bad);color:#fff}
+.quiz .why{margin-top:8px;font-size:14px;line-height:1.5;color:#e6dcf7}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media (max-height:680px){.hero{margin-top:6px}.logo{width:48px;height:48px;font-size:28px}h1{font-size:30px}.pills{margin:10px 0 8px}.keys{height:clamp(135px,27vh,200px)}}
 </style>
@@ -242,7 +273,8 @@ body:not([data-screen=home]):not([data-screen=whoScreen]) #install{display:none!
       <div class="rank"><div class="ri" id="rkIcon">🎵</div><div class="rt"><b id="rkName"></b><div class="xpbar"><i id="rkBar"></i></div><small id="rkNext" style="display:block;margin-top:4px"></small></div>
         <div class="ring" id="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="#ffffff18" stroke-width="6"/><circle id="ringArc" cx="26" cy="26" r="22" fill="none" stroke="#4be3a0" stroke-width="6" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" style="transition:stroke-dashoffset .8s"/></svg><span id="ringTxt">0<br>/40</span></div></div>
       <button class="blitz" id="blitzBtn"><div class="bi">⚡</div><div><b>60-second Blitz</b><small>Every note you've unlocked</small></div><div class="bb">BEST<em id="blitzBest">–</em></div></button>
-      <button class="blitz" id="reviewBtn" style="display:none;background:linear-gradient(110deg,#8fd8ff,#8f6bff);box-shadow:0 6px 0 #4b3aa8,0 14px 30px #8f6bff44"><div class="bi">🧠</div><div><b>Review weak notes</b><small id="reviewSub"></small></div><div class="bb">NOTES<em id="reviewN">0</em></div></button>
+      <button class="blitz" id="reviewBtn" style="display:none;background:linear-gradient(110deg,#8fd8ff,#8f6bff);box-shadow:0 6px 0 #4b3aa8,0 14px 30px #8f6bff44"><div class="bi">🔁</div><div><b>Daily practice</b><small id="reviewSub"></small></div><div class="bb">DUE<em id="reviewN">0</em></div></button>
+      <button class="school" id="schoolBtn"><div class="bi">📚</div><div><b>Music School</b><small>Why notes look that way, instruments & more</small></div><div class="bb" id="schoolN"></div></button>
       <div id="levels"></div>
       <div class="foot">🔊 Sound on, and flip off silent mode on iPhone</div>
     </div>
@@ -283,6 +315,16 @@ body:not([data-screen=home]):not([data-screen=whoScreen]) #install{display:none!
     <div class="keys" id="keys"></div>
   </section>
 
+  <!-- SCHOOL -->
+  <section class="screen" id="school">
+    <div class="top"><button class="icon" data-go="home" aria-label="Back">✕</button><div><b style="font-size:20px;font-weight:900">📚 Music School</b><div class="tag" style="margin:0">Read one, ace the quick check, earn XP</div></div></div>
+    <div class="scroll"><div class="topics" id="topics"></div></div>
+  </section>
+  <!-- READER -->
+  <section class="screen" id="readerScreen">
+    <div class="top"><button class="icon" id="readerBack" aria-label="Back">←</button></div>
+    <div class="reader" id="reader"></div>
+  </section>
   <!-- RESULT -->
   <section class="screen" id="result">
     <div class="rcard">
@@ -343,7 +385,12 @@ const LEVELS=[
   x:'Pro mode: the keys lose their letters. Find each note by the black-key pattern.'},
 ];
 const BLITZ={blitz:true,c:'mix'};
-const weak=()=>Object.entries(S.miss).filter(([k,v])=>v>0).map(([k])=>[k.startsWith('treble')?'treble':'bass',k.replace(/^(treble|bass)/,'')]);
+const DAY=864e5,IV=[0,1,2,4,8,16].map(d=>d*DAY);
+const split=k=>[k.startsWith('treble')?'treble':'bass',k.replace(/^(treble|bass)/,'')];
+// Spaced repetition (Leitner boxes): right = next box (1,2,4,8,16 days), wrong = back to box 0, due now.
+function srsHit(k,ok){S.srs=S.srs||{};const e=S.srs[k]||{b:0,d:0};if(ok){if(e.d<=Date.now()){e.b=Math.min(5,e.b+1);e.d=Date.now()+IV[e.b]}}else{e.b=0;e.d=Date.now()}S.srs[k]=e}
+const isDue=k=>S.srs&&S.srs[k]&&S.srs[k].d<=Date.now();
+function weak(){const set=new Set();Object.keys(S.srs||{}).forEach(k=>{if(isDue(k))set.add(k)});Object.entries(S.miss).forEach(([k,v])=>{if(v>0)set.add(k)});return [...set].map(split)}
 const ALLMIX=[...range('C4','A5').map(n=>['treble',n]),...range('E2','C4').map(n=>['bass',n])];
 function pool(lv){
   if(lv.blitz){const m=new Map();LEVELS.forEach((x,i)=>{if(unlocked(i))pool(x).forEach(q=>m.set(q.join(),q))});return [...m.values()]}
@@ -358,7 +405,7 @@ const NAMES=(()=>{try{return JSON.parse(localStorage.getItem('clefrush_names')||
 try{if(localStorage.getItem('clefrush')&&!localStorage.getItem('clefrush_p1')){localStorage.setItem('clefrush_p1',localStorage.getItem('clefrush'));localStorage.removeItem('clefrush')}}catch(e){}
 function loadProfile(p){WHO=p;try{localStorage.setItem('clefrush_who',p)}catch(e){}
   try{S=JSON.parse(localStorage.getItem('clefrush_'+p)||'{}')}catch(e){S={}}
-  if(typeof S!=='object'||!S)S={};S.stars=S.stars||{};S.miss=S.miss||{};S.days=Array.isArray(S.days)?S.days:[];S.xp=+S.xp||0;S.total=+S.total||0;
+  if(typeof S!=='object'||!S)S={};S.stars=S.stars||{};S.miss=S.miss||{};S.days=Array.isArray(S.days)?S.days:[];S.xp=+S.xp||0;S.total=+S.total||0;S.srs=(S.srs&&typeof S.srs==='object')?S.srs:{};
   document.body.className='theme-'+PROF[p].theme;document.querySelector('meta[name=theme-color]').content=PROF[p].theme==='green'?'#0c1f17':'#241109'}
 const save=()=>{if(!WHO)return;try{S.saved=Date.now();localStorage.setItem('clefrush_'+WHO,JSON.stringify(S))}catch(e){}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -467,11 +514,11 @@ const SEC={treble:['Treble clef','𝄞'],bass:['Bass clef','𝄢'],mix:['Both ha
 function renderHome(){const box=$('levels');box.innerHTML='';let tot=0,last=null,nextIdx=LEVELS.findIndex((x,i)=>unlocked(i)&&!(S.stars[i]>0));
   LEVELS.forEach((lv,i)=>{if(lv.c!==last){last=lv.c;const h=document.createElement('div');h.className='sec';h.innerHTML=`<i>${SEC[lv.c][1]}</i>${SEC[lv.c][0]}`;box.appendChild(h);const g=document.createElement('div');g.className='lvs';box.appendChild(g)}
     const st=S.stars[i]||0;tot+=st;const ok=unlocked(i);const b=document.createElement('button');b.className='lv'+(ok?'':' locked')+(i===nextIdx?' next':'');b.dataset.c=lv.c;
-    b.innerHTML=`<div class="n">${ok?i+1:'🔒'}</div><div><b>${lv.t}</b><small>${lv.c==='mix'?'Treble + bass':(lv.n.length+' notes · '+lv.n[0][0]+' to '+lv.n[lv.n.length-1][0])}</small></div><div class="st">${[0,1,2].map(k=>`<span class="${k<st?'on':''}">★</span>`).join('')}</div>${i===nextIdx?'<div class="go">PLAY</div>':''}`;
+    b.innerHTML=`<div class="n">${ok?i+1:'🔒'}</div><div><b>${lv.t}</b><small>${lv.c==='mix'?'Treble + bass':(lv.n.length+' notes · '+lv.n[0][0]+' to '+lv.n[lv.n.length-1][0])}</small></div><div class="st">${[0,1,2].map(k=>`<span class="${k<st?'on':''}">★</span>`).join('')}</div>${i===nextIdx?'<div class="go">PLAY</div>':(st&&lv.c!=='mix'&&pool(lv).some(q=>isDue(q.join(''))))?'<div class="go" style="background:#8fd8ff">🔧 PRACTICE</div>':''}`;
     b.onclick=()=>{if(ok){tick();openLearn(i)}else{buzz(25);bonk();b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:220})}};
     box.lastChild.appendChild(b)});
-  const wk=weak();$('reviewBtn').style.display=wk.length>=2?'flex':'none';$('reviewN').textContent=wk.length;$('reviewSub').textContent='12 quick notes, the ones you miss most';
-  renderRank();$('hello').textContent=pickOne(HELLO)(me())+(S.total?` · ${S.total} notes read so far`:'');$('whoIcon').textContent=PROF[WHO].icon;$('whoName').textContent=NAMES[WHO]||'Player';$('pStars').textContent=tot+'/30';$('pStreak').textContent=streak();$('pBest').textContent=S.blitz||'–';$('blitzBest').textContent=S.blitz||'–';}
+  const wk=weak();$('reviewBtn').style.display=wk.length>=1?'flex':'none';$('reviewN').textContent=wk.length;$('reviewSub').textContent='Notes your brain is about to forget';
+  renderRank();$('schoolN').textContent=(S.school?Object.keys(S.school).length:0)+'/11';$('hello').textContent=pickOne(HELLO)(me())+(S.total?` · ${S.total} notes read so far`:'');$('whoIcon').textContent=PROF[WHO].icon;$('whoName').textContent=NAMES[WHO]||'Player';$('pStars').textContent=tot+'/30';$('pStreak').textContent=streak();$('pBest').textContent=S.blitz||'–';$('blitzBest').textContent=S.blitz||'–';}
 
 // ---------- learn ----------
 let cur=0,demoT=[];
@@ -502,15 +549,15 @@ const ROUND=20;let G=null,tmr=null;
 function pick(){let p=cur==='review'?weak():pool(cur==='blitz'?BLITZ:LEVELS[cur]);if(!p.length)p=pool(LEVELS[0]);const w=p.map(([c,n])=>1+(S.miss[c+n]||0)*1.5);
   for(let t=0;t<8;t++){let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while((r-=w[i])>0&&i<p.length-1)i++;const q=p[i];if(!G.last||q.join()!==G.last.join()||p.length<2)return q}return p[0]}
 function startGame(i){cur=i;const blitz=i==='blitz';G={id:Math.random(),blitz,i,q:0,ok:0,lives:3,score:0,combo:0,best:0,miss:0,missed:{},lock:false,last:null,end:performance.now()+60000+900,guide:(!blitz&&i!=='review'&&!(S.stars[i]>0))?4:0};
-  keys.classList.toggle('nolabel',!blitz&&i!=='review'&&!!LEVELS[i].nolabel);G.review=i==='review';markDay();$('score').textContent='0';go('play');ac();
+  keys.classList.toggle('nolabel',!blitz&&i!=='review'&&!!LEVELS[i].nolabel);G.review=i==='review';G.rlen=Math.min(12,Math.max(5,weak().length*2));markDay();$('score').textContent='0';go('play');ac();
   showBanner(blitz?'GO! ⚡':'Ready?');later(next,blitz?700:650)}
 function later(fn,ms){const id=G&&G.id;setTimeout(()=>{if(G&&G.id===id)fn()},ms)}
 const mult=()=>G.combo>=15?4:G.combo>=8?3:G.combo>=4?2:1;
 function hud(){$('hearts').textContent=G.blitz?`⏱ ${Math.max(0,Math.ceil((G.end-performance.now())/1000))}s`:'❤️'.repeat(G.lives)+'🤍'.repeat(3-G.lives);
-  $('prog').style.width=(G.blitz?Math.min(1,1-(G.end-performance.now())/60000):G.q/(G.review?12:ROUND))*100+'%';
+  $('prog').style.width=(G.blitz?Math.min(1,1-(G.end-performance.now())/60000):G.q/(G.review?G.rlen:ROUND))*100+'%';
   const cb=$('combo');cb.textContent=`🔥 x${mult()}`;cb.classList.toggle('on',G.combo>=4)}
 function showBanner(t){const b=$('banner');b.textContent=t;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}
-function next(){if(!G)return;if(G.blitz?performance.now()>=G.end:(G.q>=(G.review?12:ROUND)||G.lives<=0))return finish();
+function next(){if(!G)return;if(G.blitz?performance.now()>=G.end:(G.q>=(G.review?G.rlen:ROUND)||G.lives<=0))return finish();
   G.last=pick();G.lock=false;const[c,n]=G.last;G.lucky=G.q>=2&&Math.random()<.11;$('lucky').style.display=G.lucky?'block':'none';$('stage').innerHTML=staffSVG(c,[n],G.lucky?{color:'#e0a800'}:{});if(G.lucky){tick();setTimeout(tick,90)}
   $('msg').innerHTML=G.q<G.guide?`<span>💡 ${hint(c,n)}</span>`:(G.q===G.guide&&G.guide?'<span>Now on your own! 💪</span>':(G.q===0&&!G.blitz?'<span>Name the note, tap the key 👇</span>':''));keys.querySelectorAll('.key').forEach(k=>k.classList.remove('ok','no','hint'));hud();
   const T=G.blitz?Math.max(1,G.end-performance.now()):Math.max(3200,8000-G.combo*320);G.t0=performance.now();G.T=T;clearInterval(tmr);
@@ -521,7 +568,7 @@ function answer(l,k){if(!G||G.lock)return;G.lock=true;clearInterval(tmr);G.q++;
   const[c,n]=G.last,right=n[0],st=$('stage');st.classList.remove('good','bad');void st.offsetWidth;
   if(l===right){G.combo++;G.best=Math.max(G.best,G.combo);G.ok++;
     const speed=G.blitz?1:Math.max(0,1-(performance.now()-G.t0)/G.T);const pts=Math.round((10+15*speed)*mult()*(G.lucky?2:1));G.score+=pts;gainXP(G.lucky?3:1);
-    S.miss[c+n]=Math.max(0,(S.miss[c+n]||0)-1);k&&k.classList.add('ok');st.classList.add('good');piano(midi(dnum(n)));buzz(10);
+    S.miss[c+n]=Math.max(0,(S.miss[c+n]||0)-1);srsHit(c+n,true);k&&k.classList.add('ok');st.classList.add('good');piano(midi(dnum(n)));buzz(10);
     const[x,y]=noteXY();burst(x,y,16+mult()*6);if(G.lucky){celebrate('burst',{x,y});arp([84,88,91],.05,.6);$('lucky').style.display='none'}st.innerHTML=staffSVG(c,[n],{color:'#1fae6d',label:right,labelColor:'#1fae6d'});
     const sc=$('score');sc.textContent=G.score;sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');popAt('+'+pts,x,y);
     const m=mult(),milestone={4:'COMBO x2!',8:'x3 ON FIRE!',15:'x4 MAESTRO!'}[G.combo];
@@ -530,7 +577,7 @@ function answer(l,k){if(!G||G.lock)return;G.lock=true;clearInterval(tmr);G.q++;
     $('msg').innerHTML=`<span class="g"></span>`;$('msg').firstChild.textContent=Math.random()<.2?pickOne(PRAISE_NAME)(me()):pickOne(PRAISE);S.total++;
     later(next,G.blitz?300:560)}
   else{G.combo=0;if(G.blitz){G.end-=3000;showBanner('−3s')}else{G.lives--;const h=$('hearts');h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit')}
-    G.miss++;G.missed[c+':'+n]=1;S.miss[c+n]=(S.miss[c+n]||0)+2;k&&k.classList.add('no');const rk=keys.querySelector(`[data-l="${right}"]`);rk.classList.add('hint');
+    G.miss++;G.missed[c+':'+n]=1;S.miss[c+n]=(S.miss[c+n]||0)+2;srsHit(c+n,false);k&&k.classList.add('no');const rk=keys.querySelector(`[data-l="${right}"]`);rk.classList.add('hint');
     st.classList.add('bad');bonk();setTimeout(()=>piano(midi(dnum(n)),.9,.22),300);buzz([50,40,50]);
     st.innerHTML=staffSVG(c,[n],{color:'#e0405f',label:right,labelColor:'#e0405f'});
     $('msg').innerHTML=l?`<span>${pickOne(OOPS)} It's <span class="k">${right}</span> · ${hint(c,n)}</span>`:`<span>Too slow! It's <span class="k">${right}</span> · ${hint(c,n)}</span>`;
@@ -556,7 +603,7 @@ function finish(){clearInterval(tmr);if(!G)return;const g=G;G=null;
   const acc=Math.round(g.ok/Math.max(1,g.q)*100);$('rAcc').textContent=acc+'%';$('rCombo').textContent=g.best;$('rRight').textContent=g.ok;
   const missed=Object.keys(g.missed).map(s=>s.split(':')[1]);const missTxt=missed.length?`Practice these: <b>${[...new Set(missed)].slice(0,6).join(', ')}</b>. They'll come up more next time.`:'';
   let stars=0,title;
-  if(g.review){save();title=g.miss?'Review done':'All fixed! 🧠';$('rStars').style.display='none';$('nextBtn').style.display='none';$('rNote').innerHTML=(weak().length?`${weak().length} notes still need work. Come back tomorrow: spacing it out makes it stick.`:'No weak notes left. Nice work.')+(g.miss?' '+missTxt:'');if(!g.miss)confetti();}
+  if(g.review){save();title=g.miss?'Practice done 💪':'All caught up! 🔁';$('rStars').style.display='none';$('nextBtn').style.display='none';$('rNote').innerHTML=(weak().length?`<b>${pickOne(['Great practice!','Your memory just got stronger.','That\'s how it sticks!'])}</b><br>${weak().length} notes still due. Each right answer pushes a note further out: 1, 2, 4, 8, 16 days.`:`<b>Everything is fresh in your memory!</b><br>Notes come back right before you'd forget them. Check in tomorrow.`)+(g.miss?' '+missTxt:'');if(!g.miss)confetti();}
   else if(g.blitz){const nb=g.score>(S.blitz||0);if(nb)S.blitz=g.score;save();title=nb?'New best! ⚡':'Time!';$('rStars').style.display='none';
     $('rNote').innerHTML=(nb?'Your best ever Blitz. ':'Best: <b>'+S.blitz+'</b>. ')+missTxt;$('nextBtn').style.display='none';if(nb)confetti();}
   else{stars=g.lives<=0?0:g.miss===0?3:g.miss<=2?2:1;const prev=S.stars[g.i]||0;if(stars>prev)S.stars[g.i]=stars;save();$('rStars').style.display='flex';
@@ -572,6 +619,134 @@ $('againBtn').onclick=()=>{tick();startGame(cur)};
 $('nextBtn').onclick=()=>{tick();openLearn(cur+1)};
 $('blitzBtn').onclick=()=>{tick();startGame('blitz')};
 $('reviewBtn').onclick=()=>{tick();startGame('review')};
+// ================= Music School =================
+const SV=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const STAFF=(w,y0=30)=>{let s='';for(let i=0;i<5;i++)s+=`<line x1="6" x2="${w-6}" y1="${y0+i*12}" y2="${y0+i*12}" stroke="${INK}" stroke-width="1.4"/>`;return s};
+// a note glyph: kind = whole|half|quarter|eighth|sixteenth ; (x,y)=head centre
+function glyph(kind,x,y,col=INK){let s='';const hollow=kind==='whole'||kind==='half';
+  s+=kind==='whole'?`<ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="none" stroke="${col}" stroke-width="3.2"/>`
+    :`<ellipse cx="${x}" cy="${y}" rx="8" ry="5.6" transform="rotate(-22 ${x} ${y})" fill="${hollow?'none':col}" stroke="${col}" stroke-width="${hollow?2.6:1}"/>`;
+  if(kind!=='whole')s+=`<line x1="${x+7.4}" x2="${x+7.4}" y1="${y-2}" y2="${y-42}" stroke="${col}" stroke-width="2"/>`;
+  const flags=kind==='eighth'?1:kind==='sixteenth'?2:0;
+  for(let f=0;f<flags;f++)s+=`<path d="M${x+7.4} ${y-42+f*9} q 3 10 12 14 q 4 4 1 14" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
+  return s}
+const T=(x,y,t,sz=13,col='#6b5a8a',a='middle')=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="800" fill="${col}" text-anchor="${a}" font-family="system-ui">${t}</text>`;
+const SYM=`font-family="'Noto Music','Bravura','Segoe UI Symbol','Apple Symbols','Noto Sans Symbols 2',serif"`;
+const hear=(label,attrs)=>`<button class="hear" ${attrs}>🔊 ${label}</button>`;
+
+const SCHOOL=[
+{id:'shape',i:'🎵',t:'Why notes look like that',s:'Heads, stems, flags and 1,000 years of history',
+ b:`<p>A written note has up to three parts, and each one is a piece of information:</p>
+<div class="fig">${SV(320,110,STAFF(320,26)+glyph('eighth',150,62)+`<line x1="160" x2="230" y1="66" y2="88" stroke="#e0533d" stroke-width="1.5"/>${T(262,92,'head',13,'#e0533d')}<line x1="158" x2="230" y1="36" y2="36" stroke="#e0533d" stroke-width="1.5"/>${T(258,40,'stem',13,'#e0533d')}<line x1="172" x2="230" y1="26" y2="16" stroke="#e0533d" stroke-width="1.5"/>${T(256,18,'flag',13,'#e0533d')}`)}<div class="cap">An eighth note: head, stem, flag</div></div>
+<ul><li><b>The head</b> sits on a line or a space. Its <b>position</b> tells you the pitch (which note). Whether it's <b>filled in or hollow</b> tells you part of how long it lasts.</li>
+<li><b>The stem</b> is just a handle. It points up when the note is low on the staff and down when it's high, so it stays inside the staff and the page looks tidy. It doesn't change the sound at all.</li>
+<li><b>Flags</b> cut the length in half each time. One flag is an eighth note, two flags is a sixteenth.</li></ul>
+<p><b>Why ovals?</b> Medieval monks wrote little squiggles called <b>neumes</b> above the words of chants to show the melody going up or down. Around the year 1000, a monk named <b>Guido of Arezzo</b> started lining them up on horizontal lines, the ancestor of today's staff. The quill pens of the time made <b>square</b> heads (you can still see them in old chant books). When printing took over and people wrote faster, the heads got rounder and tilted. That's why a note head is a slanted oval today.</p>
+<div class="fun">💡 Guido also gave us <b>do-re-mi</b>. He took the first syllable of each line of a hymn (<i>Ut queant laxis</i>) where every line started one step higher. "Ut" later became "Do".</div>`,
+ q:{q:'What tells you WHICH note to play?',o:['How long the stem is','Where the head sits on the staff','Which way the stem points'],a:1,w:'The head\'s line or space is the pitch. The stem direction is just for neatness.'}},
+{id:'length',i:'⏱️',t:'How long notes last',s:'Whole, half, quarter, eighth and sixteenth notes',
+ b:`<p>Music runs on a steady <b>beat</b>, like a heartbeat. Each note shape says how many beats to hold it. Every step down the list is <b>half as long</b>:</p>
+<div class="fig">${SV(320,96,glyph('whole',30,58)+glyph('half',92,58)+glyph('quarter',154,58)+glyph('eighth',212,58)+glyph('sixteenth',270,58)+T(30,88,'4 beats',11)+T(92,88,'2',11)+T(154,88,'1',11)+T(216,88,'½',11)+T(274,88,'¼',11))}<div class="cap">Whole · Half · Quarter · Eighth · Sixteenth</div></div>
+<p>${hear('Whole','data-rhythm="4"')}${hear('Halves','data-rhythm="2,2"')}${hear('Quarters','data-rhythm="1,1,1,1"')}${hear('Eighths','data-rhythm="0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5"')}</p>
+<p>The names are just fractions: four quarter notes fill the same time as one whole note. When eighth notes sit next to each other, their flags join into a bar called a <b>beam</b>, which makes groups of fast notes easier to read.</p>
+<div class="fig">${SV(320,80,`${glyph('quarter',80,58).replace(/<line[^>]*\/>/,'')}<ellipse cx="80" cy="58" rx="8" ry="5.6" transform="rotate(-22 80 58)" fill="${INK}"/><ellipse cx="130" cy="58" rx="8" ry="5.6" transform="rotate(-22 130 58)" fill="${INK}"/><line x1="87.4" x2="87.4" y1="56" y2="18" stroke="${INK}" stroke-width="2"/><line x1="137.4" x2="137.4" y1="56" y2="18" stroke="${INK}" stroke-width="2"/><rect x="86.4" y="16" width="52" height="6" fill="${INK}"/>${T(230,52,'two eighths',13)}${T(230,68,'beamed together',13)}`)}</div>
+<div class="fun">💡 A dot after a note adds half its value again. A dotted half note lasts 2 + 1 = 3 beats.</div>`,
+ q:{q:'How many quarter notes fit in one half note?',o:['1','2','4'],a:1,w:'A half note is 2 beats and a quarter note is 1 beat, so 2 quarters = 1 half.'}},
+{id:'rests',i:'🤫',t:'Rests: written silence',s:'Silence has rhythm too',
+ b:`<p>Every note length has a matching <b>rest</b>, a symbol that means "stay quiet for this long". Music needs breathing room, and rests keep the beat going while nobody plays.</p>
+<div class="fig">${SV(320,80,STAFF(320,16)+`<rect x="40" y="28" width="18" height="6" fill="${INK}"/><rect x="110" y="34" width="18" height="6" fill="${INK}"/>`+T(49,76,'whole rest',11)+T(119,76,'half rest',11)+`<text x="190" y="52" font-size="40" fill="${INK}" ${SYM}>𝄽</text>`+T(196,76,'quarter',11)+`<text x="252" y="50" font-size="40" fill="${INK}" ${SYM}>𝄾</text>`+T(258,76,'eighth',11))}</div>
+<p><b>Memory trick:</b> the whole rest <b>hangs down</b> from a line like a heavy hole in the ground, and the half rest <b>sits on top</b> of a line like a hat. Whole = hole, half = hat.</p>`,
+ q:{q:'The rest that HANGS from a line is the…',o:['Half rest','Whole rest','Quarter rest'],a:1,w:'Whole = hole (it hangs down). Half = hat (it sits on top).'}},
+{id:'clefs',i:'𝄞',t:'Why clefs look like that',s:'They are fancy letters in disguise',
+ b:`<p>Each clef is an old letter, decorated over hundreds of years until it barely looks like one. Its job is to name <b>one line</b>, and every other note follows from that.</p>
+<table class="tbl"><tr><td>𝄞 Treble clef</td><td>A fancy <b>G</b>. Its spiral curls around the 2nd line and says "this line is G". That's why it's also called the <b>G clef</b>.</td></tr>
+<tr><td>𝄢 Bass clef</td><td>A fancy <b>F</b>. Its two dots sit on either side of the 4th line: "this line is F". Also called the <b>F clef</b>.</td></tr>
+<tr><td>𝄡 Alto clef</td><td>A <b>C clef</b>. Its middle points at Middle C. The <b>viola</b> reads it, so violists are fluent in a clef most people never learn.</td></tr></table>
+<p>${hear('G (treble landmark)','data-notes="67"')}${hear('F (bass landmark)','data-notes="53"')}${hear('Middle C','data-notes="60"')}</p>
+<p>Put a treble staff over a bass staff and you get the <b>grand staff</b>, which piano music uses. Middle C sits on its own little ledger line right between them, which is literally why it's called <b>Middle C</b>.</p>`,
+ q:{q:'The treble clef is a fancy version of which letter?',o:['C','F','G'],a:2,w:'It curls around the G line, which is why it\'s also called the G clef.'}},
+{id:'alpha',i:'🔤',t:'Why the alphabet stops at G',s:'Octaves and the magic of doubling',
+ b:`<p>Music only uses 7 letters, <b>A B C D E F G</b>, and then starts over. That's because of a neat trick of physics: when you <b>double</b> how fast something vibrates, it sounds like the <b>same note, just higher</b>. That jump is called an <b>octave</b>.</p>
+<p>${hear('A 220 → A 440 → A 880','data-notes="57,69,81" data-gap="0.55"')}</p>
+<p>Orchestras tune to the A that vibrates <b>440 times a second</b>. The A above it vibrates 880 times, and the one below 220. Your brain hears them as "the same note", so we give them the same letter.</p>
+<p>Between those octaves, Western music fits <b>12 notes</b>: the 7 white keys plus the 5 black keys on a piano. Play all 12 in a row and you get the <b>chromatic scale</b>.</p>
+<p>${hear('All 12 notes','data-notes="60,61,62,63,64,65,66,67,68,69,70,71,72" data-gap="0.18"')}</p>
+<div class="fun">💡 "Octave" comes from Latin <i>octo</i> = eight. Count C D E F G A B C and the top C is the 8th note.</div>`,
+ q:{q:'A string vibrates twice as fast as another. How does it sound?',o:['Like a totally different note','The same note, an octave higher','Exactly the same'],a:1,w:'Doubling the vibration speed gives the same note one octave up.'}},
+{id:'sharps',i:'♯',t:'Sharps, flats & naturals',s:'The black keys, and why "flat" looks like a b',
+ b:`<ul><li><b>♯ Sharp</b> raises a note to the very next key up, usually a black key. F♯ is the black key just right of F.</li>
+<li><b>♭ Flat</b> lowers a note to the next key down. B♭ is the black key just left of B.</li>
+<li><b>♮ Natural</b> cancels a sharp or flat and takes you back to the plain white key.</li></ul>
+<p>${hear('F then F♯','data-notes="65,66" data-gap="0.5"')}${hear('B then B♭','data-notes="71,70" data-gap="0.5"')}</p>
+<p><b>Why do they look like that?</b> All three come from the letter <b>b</b>. Medieval singers used two versions of the note B: a "soft" one written with a round <b>b</b> and a "hard" one written with a square <b>b</b>. The round b became the <b>flat ♭</b>. The square b slowly turned into both the <b>natural ♮</b> and the <b>sharp ♯</b>.</p>
+<div class="fun">💡 That's why in German, B♭ is still called "B" and plain B is called "H". Bach even spelled his own name as notes: B♭–A–C–B (B-A-C-H).</div>`,
+ q:{q:'What does a sharp ♯ do?',o:['Raises the note to the next key up','Lowers it to the next key down','Makes it louder'],a:0,w:'Sharp = up one key. Flat = down one key. Natural = back to plain.'}},
+{id:'time',i:'🥁',t:'Time signatures',s:'The two numbers at the start of the music',
+ b:`<p>At the start of a piece you'll see two stacked numbers, like a fraction without the line:</p>
+<ul><li><b>Top number:</b> how many beats are in each measure (a box of music between two bar lines).</li>
+<li><b>Bottom number:</b> which note gets one beat. A 4 means the quarter note.</li></ul>
+<table class="tbl"><tr><td>4/4</td><td>4 beats per measure. Most pop, rock and hip-hop. So common it's called "common time" and sometimes written as a big C.</td></tr>
+<tr><td>3/4</td><td>3 beats: ONE-two-three. That's a <b>waltz</b>.</td></tr>
+<tr><td>6/8</td><td>Two big swaying beats, each split in three. A rocking, lilting feel.</td></tr></table>
+<p>${hear('4/4','data-count="4"')}${hear('3/4 waltz','data-count="3"')}</p>`,
+ q:{q:'In 3/4 time, how many beats are in each measure?',o:['3','4','6'],a:0,w:'The top number counts the beats: 3 per measure, like a waltz.'}},
+{id:'loud',i:'🔊',t:'Loud, soft, fast, slow',s:'Why sheet music speaks Italian',
+ b:`<p>Music printing took off in Italy, so Italian became the language of music. Composers still write these words today:</p>
+<table class="tbl"><tr><td><i>p</i> · piano</td><td>soft (yes, the piano is named for this: its full name means "soft-loud" because it could play both)</td></tr>
+<tr><td><i>f</i> · forte</td><td>loud</td></tr><tr><td><i>mf</i> · mezzo forte</td><td>medium loud</td></tr>
+<tr><td>Allegro</td><td>fast and cheerful</td></tr><tr><td>Andante</td><td>walking speed</td></tr><tr><td>Adagio</td><td>slow and calm</td></tr>
+<tr><td>crescendo</td><td>getting louder (drawn as an opening wedge &lt;)</td></tr></table>
+<p>${hear('piano (soft)','data-notes="60,64,67" data-vol="0.08"')}${hear('forte (loud)','data-notes="60,64,67" data-vol="0.45"')}</p>`,
+ q:{q:'What does "forte" (f) mean?',o:['Fast','Loud','Slow'],a:1,w:'Forte = loud, piano = soft. The piano\'s full name, pianoforte, means soft-loud.'}},
+{id:'instr',i:'🎻',t:'Which instruments read what',s:'Treble, bass, alto, and the weird ones',
+ b:`<p>Each instrument reads the clef that fits its range, so its notes sit mostly on the staff instead of on a ladder of ledger lines.</p>
+<table class="tbl"><tr><td>𝄞 Treble</td><td>Violin, flute, oboe, clarinet, trumpet, saxophone, guitar, and the right hand on piano</td></tr>
+<tr><td>𝄢 Bass</td><td>Cello, double bass, bass guitar, trombone, tuba, bassoon, and the left hand on piano</td></tr>
+<tr><td>𝄡 Alto</td><td>Viola (it sits between violin and cello, so it gets the in-between clef)</td></tr>
+<tr><td>𝄥 Percussion</td><td>Drums: lines mean different drums and cymbals, not pitches</td></tr></table>
+<p><b>Guitar secret:</b> guitar music is written in treble clef, but it actually <b>sounds an octave lower</b> than written. Writing it higher keeps the notes on the staff.</p>
+<p><b>Transposing instruments:</b> on a B♭ clarinet or trumpet, the note written as C comes out as <b>B♭</b>. The same fingering works on the whole family of instruments, so players can switch between them without relearning everything. The music is just written shifted to match.</p>
+<div class="fun">💡 The piano is the only common instrument that reads the full grand staff, both clefs at once, one for each hand. That's what you're training for here.</div>`,
+ q:{q:'A cellist usually reads which clef?',o:['Treble','Bass','Alto'],a:1,w:'Cello is low, so it reads bass clef. Viola reads alto, violin reads treble.'}},
+{id:'piano',i:'🎹',t:'Finding notes on the piano',s:'The black-key map',
+ b:`<p>The piano's black keys come in groups of <b>2</b> and <b>3</b>. That pattern is your map:</p>
+<ul><li><b>C</b> is the white key just <b>left of the 2 black keys</b>.</li>
+<li><b>F</b> is the white key just <b>left of the 3 black keys</b>.</li>
+<li>Everything else is counted from there: C D E around the two black keys, F G A B around the three.</li></ul>
+<p>${hear('C D E F G A B C','data-notes="60,62,64,65,67,69,71,72" data-gap="0.28"')}</p>
+<p>Middle C is the C closest to the middle of the keyboard, usually right under the piano's brand name.</p>
+<div class="fun">💡 That's exactly what the "No labels" level trains. Look for the twins (2 black keys) to find C.</div>`,
+ q:{q:'C is the white key just to the left of…',o:['the group of 2 black keys','the group of 3 black keys','any black key'],a:0,w:'C sits left of the twins (2 black keys). F sits left of the triplets (3).'}},
+{id:'scale',i:'🪜',t:'Scales & the major sound',s:'Why "happy" and "sad" music sounds that way',
+ b:`<p>A <b>scale</b> is a set of notes climbing in order. The <b>C major</b> scale uses only white keys and sounds bright and happy. That's do-re-mi-fa-so-la-ti-do!</p>
+<p>${hear('C major (happy)','data-notes="60,62,64,65,67,69,71,72" data-gap="0.26"')}${hear('A minor (sad)','data-notes="57,59,60,62,64,65,67,69" data-gap="0.26"')}</p>
+<p>A <b>minor</b> scale lowers a few of the steps, which gives a darker, sadder feeling. The difference is just the <b>pattern of big and small steps</b> between the notes.</p>
+<p>Play three notes of a scale together, skipping one each time (C, E, G), and you get a <b>chord</b>. Major chords sound bright and minor chords sound moody.</p>
+<p>${hear('C major chord','data-chord="60,64,67"')}${hear('C minor chord','data-chord="60,63,67"')}</p>`,
+ q:{q:'Which usually sounds happier?',o:['A major scale','A minor scale'],a:0,w:'Major sounds bright and happy, minor sounds darker or sadder.'}},
+];
+const doneSchool=()=>Object.keys(S.school||{}).length;
+function renderSchool(){const box=$('topics');box.innerHTML='';S.school=S.school||{};
+  SCHOOL.forEach(tp=>{const b=document.createElement('button');b.className='topic';const st=S.school[tp.id];
+    b.innerHTML=`<div class="ti">${tp.i}</div><div><b></b><small></small></div><div class="ck">${st==='aced'?'⭐':st?'✓':''}</div>`;b.querySelector('b').textContent=tp.t;b.querySelector('small').textContent=tp.s;
+    b.onclick=()=>{tick();openTopic(tp)};box.appendChild(b)})}
+function openTopic(tp){const r=$('reader');S.school=S.school||{};
+  r.innerHTML=`<div class="kicker">Music School</div><h2>${tp.i} ${tp.t}</h2>${tp.b}<div class="quiz"><div class="qq">🧠 Quick check: ${tp.q.q}</div>${tp.q.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}<div class="why"></div></div>`;
+  r.scrollTop=0;go('readerScreen');
+  if(!S.school[tp.id]){S.school[tp.id]='read';gainXP(5);save()}
+  r.querySelectorAll('.hear').forEach(b=>b.onclick=()=>playData(b.dataset));
+  let answered=false;r.querySelectorAll('.quiz button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const k=+b.dataset.k,ok=k===tp.q.a;
+    r.querySelectorAll('.quiz button').forEach(x=>{if(+x.dataset.k===tp.q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+    r.querySelector('.why').innerHTML=`<b>${ok?pickOne(['Yes! 🎉','Exactly!','You got it!','Nailed it!']):pickOne(['Good guess!','Close one!','Now you know!'])}</b> `;r.querySelector('.why').append(tp.q.w);
+    if(ok){arp([72,76,79],.07,.8);const br=b.getBoundingClientRect();celebrate(S.school[tp.id]==='aced'?'burst':'win',{x:br.left+br.width/2,y:br.top});if(S.school[tp.id]!=='aced'){S.school[tp.id]='aced';gainXP(10);save()}}else{bonk()}})}
+function playData(d){ac();const vol=+d.vol||.3,gap=+d.gap||.4;
+  if(d.notes)d.notes.split(',').forEach((m,k)=>piano(+m,1.1,vol,k*gap));
+  if(d.chord)d.chord.split(',').forEach(m=>piano(+m,1.6,.22));
+  if(d.rhythm){let t=0;const beat=.5;d.rhythm.split(',').forEach(x=>{const len=+x*beat;piano(67,Math.max(.25,len*.95),.3,t);t+=len})}
+  if(d.count){const n=+d.count;for(let bar=0;bar<2;bar++)for(let k=0;k<n;k++)piano(k===0?72:67,.3,k===0?.38:.18,(bar*n+k)*.5)}}
+$('schoolBtn').onclick=()=>{tick();renderSchool();go('school')};
+$('readerBack').onclick=()=>{tick();renderSchool();go('school')};
+
 document.addEventListener('visibilitychange',()=>{if(!G)return;if(document.hidden)G.hid=performance.now();else if(G.hid){const d=performance.now()-G.hid;G.t0+=d;G.end+=d;G.hid=0}});
 function showWho(){document.querySelectorAll('.pcard').forEach(b=>{b.querySelector('.pn').textContent=NAMES[b.dataset.p]||'Tap to add your name'});go('whoScreen')}
 document.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(!NAMES[p]){const n=(prompt('Your name?')||'').trim().slice(0,16);if(!n)return;NAMES[p]=n;try{localStorage.setItem('clefrush_names',JSON.stringify(NAMES))}catch(e){}}
