@@ -206,6 +206,7 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-backg
 .pcard.g{background:linear-gradient(135deg,#2c8a5a,#16392a)}
 .pcard.a{background:linear-gradient(135deg,#d9692a,#7a2e12)}
 .pcard:active{transform:translateY(4px)}
+body:not([data-screen=home]):not([data-screen=whoScreen]) #install{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media (max-height:680px){.hero{margin-top:6px}.logo{width:48px;height:48px;font-size:28px}h1{font-size:30px}.pills{margin:10px 0 8px}.keys{height:clamp(135px,27vh,200px)}}
 </style>
@@ -221,6 +222,8 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-backg
       <p class="tag" style="text-align:center;margin-bottom:6px">Each player keeps their own progress.</p>
       <button class="pcard g" data-p="p1"><div class="pe">🌿</div><div><span class="pn"></span><small>Green theme</small></div></button>
       <button class="pcard a" data-p="p2"><div class="pe">🍂</div><div><span class="pn"></span><small>Autumn theme</small></div></button>
+      <div class="row"><button class="btn ghost" id="bkBtn" style="font-size:14px">💾 Save backup</button><button class="btn ghost" id="rsBtn" style="font-size:14px">📥 Restore</button></div>
+      <p class="tag" style="text-align:center;font-size:12px">Progress saves on this phone after every note. Install the app and make a backup now and then to keep it extra safe.</p>
     </div>
   </section>
   <!-- HOME -->
@@ -229,6 +232,7 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-backg
       <div class="logo">♪</div>
       <div style="min-width:0"><h1 style="white-space:nowrap">Clef <span>Rush</span></h1><button class="who" id="whoBtn"><b id="whoIcon">🌿</b><span id="whoName"></span><small style="opacity:.7">⇄ switch</small></button></div>
     </div>
+    <div class="tag" id="hello" style="margin:10px 2px 0"></div>
     <div class="pills">
       <div class="pill"><b id="pStars">0</b><small>★ Stars</small></div>
       <div class="pill"><b id="pStreak">0</b><small>🔥 Day streak</small></div>
@@ -354,9 +358,13 @@ const NAMES=(()=>{try{return JSON.parse(localStorage.getItem('clefrush_names')||
 try{if(localStorage.getItem('clefrush')&&!localStorage.getItem('clefrush_p1')){localStorage.setItem('clefrush_p1',localStorage.getItem('clefrush'));localStorage.removeItem('clefrush')}}catch(e){}
 function loadProfile(p){WHO=p;try{localStorage.setItem('clefrush_who',p)}catch(e){}
   try{S=JSON.parse(localStorage.getItem('clefrush_'+p)||'{}')}catch(e){S={}}
-  S.stars=S.stars||{};S.miss=S.miss||{};S.days=S.days||[];S.xp=S.xp||0;
+  if(typeof S!=='object'||!S)S={};S.stars=S.stars||{};S.miss=S.miss||{};S.days=Array.isArray(S.days)?S.days:[];S.xp=+S.xp||0;S.total=+S.total||0;
   document.body.className='theme-'+PROF[p].theme;document.querySelector('meta[name=theme-color]').content=PROF[p].theme==='green'?'#0c1f17':'#241109'}
-const save=()=>{try{localStorage.setItem('clefrush_'+WHO,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(!WHO)return;try{S.saved=Date.now();localStorage.setItem('clefrush_'+WHO,JSON.stringify(S))}catch(e){}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+function backupCode(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('clefrush'))o[k]=localStorage.getItem(k)}return 'CR1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function restoreCode(c){try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^CR1\./,'')))));if(!o||typeof o!=='object')throw 0;Object.keys(o).forEach(k=>{if(k.startsWith('clefrush'))localStorage.setItem(k,o[k])});return true}catch(e){return false}}
 const dayKey=d=>{const z=new Date(d);return z.getFullYear()+'-'+(z.getMonth()+1)+'-'+z.getDate()};
 function markDay(){const t=dayKey(Date.now());if(!S.days.includes(t)){S.days.push(t);S.days=S.days.slice(-90);save()}}
 function streak(){let n=0;const d=new Date();if(!S.days.includes(dayKey(d)))d.setDate(d.getDate()-1);while(S.days.includes(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -428,6 +436,15 @@ function staffSVG(c,notes,o={}){const W=320;let s=`<svg viewBox="0 0 ${W} 180" x
   notes.forEach((n,i)=>{const x=notes.length>1?x0+i*stp:o.x||200;s+=noteSVG(c,n,x,{label:o.labels?n[0]:o.label,color:o.colors&&o.colors[i]||o.color,cls:o.cls,labelColor:o.labelColor})});
   return s+'</svg>'}
 
+// ================= affirmation =================
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const me=()=>NAMES[WHO]||'friend';
+const PRAISE=['Nice!','Yes!','Got it!','Sweet!','Clean!','Smooth!','Boom!','Nailed it!','You\'re reading music!','Look at you go!','Easy for you!','Sharp eyes!','That\'s right!','Brain: growing 🌱','Natural!'];
+const PRAISE_NAME=[n=>`Yes, ${n}!`,n=>`Go ${n}!`,n=>`${n} can read music!`,n=>`Nice one, ${n}!`];
+const OOPS=['So close!','Almost!','Good try!','Now you know it:','Mistakes = learning.','Next one\'s yours.'];
+const CHEER_END={3:['Flawless. You crushed it!','Perfect round. Your brain is on fire! 🔥','Every single one. Incredible!'],2:['Great round! Your brain is building the map.','Really solid. One more go for 3 stars?','So good. You\'re getting faster!'],1:['You cleared it! That counts.','Progress! Every round wires it in deeper.','Done! The next try will feel easier.'],0:['Good effort! Missed notes come back so you can master them.','That was practice, and practice works. Try again!','Hard ones now = easy ones later. You\'ve got this.']};
+const HELLO=[n=>`Welcome back, ${n}! 💛`,n=>`Hey ${n}, ready to play? 🎶`,n=>`${n}'s practice room 🎹`,n=>`Good to see you, ${n}!`];
+
 // ================= rewards: ranks, XP, daily goal =================
 const RANKS=[[0,'Kazoo Kid','🎵'],[30,'Shower Singer','🚿'],[80,'Busker','🎸'],[160,'Garage Band','🥁'],[280,'Session Player','🎹'],[450,'Bandleader','🎺'],[700,'Concertmaster','🎻'],[1000,'Maestro','🎼'],[1500,'Legend','👑']];
 const GOAL=40;
@@ -442,7 +459,7 @@ function renderRank(){const r=rankOf(S.xp),R=RANKS[r],N=RANKS[r+1];$('rkIcon').t
 
 // ================= screens =================
 const $=id=>document.getElementById(id);
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='home')renderHome()}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));document.body.dataset.screen=id;if(id==='home')renderHome()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tick();go(b.dataset.go)});
 const unlocked=i=>i===0||(S.stars[i-1]||0)>0;
 const SEC={treble:['Treble clef','𝄞'],bass:['Bass clef','𝄢'],mix:['Both hands','🎹']};
@@ -454,7 +471,7 @@ function renderHome(){const box=$('levels');box.innerHTML='';let tot=0,last=null
     b.onclick=()=>{if(ok){tick();openLearn(i)}else{buzz(25);bonk();b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:220})}};
     box.lastChild.appendChild(b)});
   const wk=weak();$('reviewBtn').style.display=wk.length>=2?'flex':'none';$('reviewN').textContent=wk.length;$('reviewSub').textContent='12 quick notes, the ones you miss most';
-  renderRank();$('whoIcon').textContent=PROF[WHO].icon;$('whoName').textContent=NAMES[WHO]||'Player';$('pStars').textContent=tot+'/30';$('pStreak').textContent=streak();$('pBest').textContent=S.blitz||'–';$('blitzBest').textContent=S.blitz||'–';}
+  renderRank();$('hello').textContent=pickOne(HELLO)(me())+(S.total?` · ${S.total} notes read so far`:'');$('whoIcon').textContent=PROF[WHO].icon;$('whoName').textContent=NAMES[WHO]||'Player';$('pStars').textContent=tot+'/30';$('pStreak').textContent=streak();$('pBest').textContent=S.blitz||'–';$('blitzBest').textContent=S.blitz||'–';}
 
 // ---------- learn ----------
 let cur=0,demoT=[];
@@ -484,9 +501,10 @@ L.forEach(l=>{const k=document.createElement('button');k.className='key';k.datas
 const ROUND=20;let G=null,tmr=null;
 function pick(){let p=cur==='review'?weak():pool(cur==='blitz'?BLITZ:LEVELS[cur]);if(!p.length)p=pool(LEVELS[0]);const w=p.map(([c,n])=>1+(S.miss[c+n]||0)*1.5);
   for(let t=0;t<8;t++){let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while((r-=w[i])>0&&i<p.length-1)i++;const q=p[i];if(!G.last||q.join()!==G.last.join()||p.length<2)return q}return p[0]}
-function startGame(i){cur=i;const blitz=i==='blitz';G={blitz,i,q:0,ok:0,lives:3,score:0,combo:0,best:0,miss:0,missed:{},lock:false,last:null,end:performance.now()+60000+900,guide:(!blitz&&i!=='review'&&!(S.stars[i]>0))?4:0};
+function startGame(i){cur=i;const blitz=i==='blitz';G={id:Math.random(),blitz,i,q:0,ok:0,lives:3,score:0,combo:0,best:0,miss:0,missed:{},lock:false,last:null,end:performance.now()+60000+900,guide:(!blitz&&i!=='review'&&!(S.stars[i]>0))?4:0};
   keys.classList.toggle('nolabel',!blitz&&i!=='review'&&!!LEVELS[i].nolabel);G.review=i==='review';markDay();$('score').textContent='0';go('play');ac();
-  showBanner(blitz?'GO! ⚡':'Ready?');setTimeout(()=>G&&next(),blitz?700:650)}
+  showBanner(blitz?'GO! ⚡':'Ready?');later(next,blitz?700:650)}
+function later(fn,ms){const id=G&&G.id;setTimeout(()=>{if(G&&G.id===id)fn()},ms)}
 const mult=()=>G.combo>=15?4:G.combo>=8?3:G.combo>=4?2:1;
 function hud(){$('hearts').textContent=G.blitz?`⏱ ${Math.max(0,Math.ceil((G.end-performance.now())/1000))}s`:'❤️'.repeat(G.lives)+'🤍'.repeat(3-G.lives);
   $('prog').style.width=(G.blitz?Math.min(1,1-(G.end-performance.now())/60000):G.q/(G.review?12:ROUND))*100+'%';
@@ -496,7 +514,7 @@ function next(){if(!G)return;if(G.blitz?performance.now()>=G.end:(G.q>=(G.review
   G.last=pick();G.lock=false;const[c,n]=G.last;G.lucky=G.q>=2&&Math.random()<.11;$('lucky').style.display=G.lucky?'block':'none';$('stage').innerHTML=staffSVG(c,[n],G.lucky?{color:'#e0a800'}:{});if(G.lucky){tick();setTimeout(tick,90)}
   $('msg').innerHTML=G.q<G.guide?`<span>💡 ${hint(c,n)}</span>`:(G.q===G.guide&&G.guide?'<span>Now on your own! 💪</span>':(G.q===0&&!G.blitz?'<span>Name the note, tap the key 👇</span>':''));keys.querySelectorAll('.key').forEach(k=>k.classList.remove('ok','no','hint'));hud();
   const T=G.blitz?Math.max(1,G.end-performance.now()):Math.max(3200,8000-G.combo*320);G.t0=performance.now();G.T=T;clearInterval(tmr);
-  const bar=$('timer');tmr=setInterval(()=>{if(!G)return clearInterval(tmr);const f=1-(performance.now()-G.t0)/G.T;bar.style.width=Math.max(0,f*100)+'%';bar.style.background=f<.25?'var(--bad)':f<.5?'var(--gold)':'var(--good)';if(G.blitz)hud();
+  const bar=$('timer');tmr=setInterval(()=>{if(!G)return clearInterval(tmr);if(document.hidden||G.hid)return;const f=1-(performance.now()-G.t0)/G.T;bar.style.width=Math.max(0,f*100)+'%';bar.style.background=f<.25?'var(--bad)':f<.5?'var(--gold)':'var(--good)';if(G.blitz)hud();
     if(f<=0){clearInterval(tmr);if(G.blitz){G.lock=true;finish()}else answer(null)}},50)}
 function noteXY(){const e=$('stage').querySelector('g.note ellipse');if(!e)return[innerWidth/2,innerHeight/3];const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
 function answer(l,k){if(!G||G.lock)return;G.lock=true;clearInterval(tmr);G.q++;
@@ -509,14 +527,14 @@ function answer(l,k){if(!G||G.lock)return;G.lock=true;clearInterval(tmr);G.q++;
     const m=mult(),milestone={4:'COMBO x2!',8:'x3 ON FIRE!',15:'x4 MAESTRO!'}[G.combo];
     if(!milestone&&G.combo>15&&G.combo%10===0){showBanner(`🔥 ${G.combo} IN A ROW!`);celebrate('rank')}
     if(milestone){showBanner(milestone);celebrate(G.combo>=15?'rank':G.combo>=8?'win':'burst',{x,y});arp([72,76,79,84].map(v=>v+(m-2)*2),.07,.8);buzz([15,30,15]);const cb=$('combo');cb.classList.add('big');setTimeout(()=>cb.classList.remove('big'),300)}
-    $('msg').innerHTML=`<span class="g">${['Nice!','Yes!','Got it!','Sweet!','Clean!','Smooth!','Boom!'][G.q%7]}</span>`;
-    setTimeout(next,G.blitz?300:560)}
+    $('msg').innerHTML=`<span class="g"></span>`;$('msg').firstChild.textContent=Math.random()<.2?pickOne(PRAISE_NAME)(me()):pickOne(PRAISE);S.total++;
+    later(next,G.blitz?300:560)}
   else{G.combo=0;if(G.blitz){G.end-=3000;showBanner('−3s')}else{G.lives--;const h=$('hearts');h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit')}
     G.miss++;G.missed[c+':'+n]=1;S.miss[c+n]=(S.miss[c+n]||0)+2;k&&k.classList.add('no');const rk=keys.querySelector(`[data-l="${right}"]`);rk.classList.add('hint');
     st.classList.add('bad');bonk();setTimeout(()=>piano(midi(dnum(n)),.9,.22),300);buzz([50,40,50]);
     st.innerHTML=staffSVG(c,[n],{color:'#e0405f',label:right,labelColor:'#e0405f'});
-    $('msg').innerHTML=l?`<span>It's <span class="k">${right}</span> · ${hint(c,n)}</span>`:`<span>Too slow! It's <span class="k">${right}</span> · ${hint(c,n)}</span>`;
-    setTimeout(next,G.blitz?950:1800)}
+    $('msg').innerHTML=l?`<span>${pickOne(OOPS)} It's <span class="k">${right}</span> · ${hint(c,n)}</span>`:`<span>Too slow! It's <span class="k">${right}</span> · ${hint(c,n)}</span>`;
+    later(next,G.blitz?950:1800)}
   save();hud()}
 const LM={treble:['G4','C4','C5','F5'],bass:['F3','C4','C3','G2']};
 const LMN={G4:'G line',C4:'Middle C',C5:'high C',F5:'top F',F3:'F line',C3:'bass C',G2:'bottom G'};
@@ -542,8 +560,8 @@ function finish(){clearInterval(tmr);if(!G)return;const g=G;G=null;
   else if(g.blitz){const nb=g.score>(S.blitz||0);if(nb)S.blitz=g.score;save();title=nb?'New best! ⚡':'Time!';$('rStars').style.display='none';
     $('rNote').innerHTML=(nb?'Your best ever Blitz. ':'Best: <b>'+S.blitz+'</b>. ')+missTxt;$('nextBtn').style.display='none';if(nb)confetti();}
   else{stars=g.lives<=0?0:g.miss===0?3:g.miss<=2?2:1;const prev=S.stars[g.i]||0;if(stars>prev)S.stars[g.i]=stars;save();$('rStars').style.display='flex';
-    title=stars===3?'Perfect! 🎉':stars?'Level cleared!':'Out of hearts';
-    $('rNote').innerHTML=(stars===0?'So close. ':stars<3?`Miss ${stars===2?'0':'2 or fewer'} for ${stars===2?3:2} stars. `:'Flawless. ')+missTxt;
+    title=stars===3?`Perfect, ${me()}! 🎉`:stars?`Level cleared! 🙌`:'Out of hearts, not out of skill';
+    $('rNote').innerHTML=`<b>${pickOne(CHEER_END[stars])}</b><br>`+(stars&&stars<3?`Miss ${stars===2?'0':'2 or fewer'} for ${stars===2?3:2} stars. `:'')+missTxt;
     const nx=g.i+1<LEVELS.length&&unlocked(g.i+1);$('nextBtn').style.display=nx?'block':'none';$('nextBtn').textContent=prev===0&&stars?'Unlocked: next level ▶':'Next level ▶';
     const ss=[...$('rStars').children];ss.forEach(s=>s.className='');ss.forEach((s,k)=>setTimeout(()=>{s.className='in'+(k<stars?' gold':'');if(k<stars){piano(72+[0,4,7][k],.8,.28);buzz(20)}},500+k*260));
     if(stars)setTimeout(()=>celebrate(stars===3?'epic':stars===2?'rank':'win'),500+stars*260)}
@@ -559,6 +577,8 @@ function showWho(){document.querySelectorAll('.pcard').forEach(b=>{b.querySelect
 document.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(!NAMES[p]){const n=(prompt('Your name?')||'').trim().slice(0,16);if(!n)return;NAMES[p]=n;try{localStorage.setItem('clefrush_names',JSON.stringify(NAMES))}catch(e){}}
   tick();loadProfile(p);go('home')});
 $('whoBtn').onclick=()=>{tick();showWho()};
+$('bkBtn').onclick=async()=>{save();const c=backupCode();try{await navigator.clipboard.writeText(c);alert('Backup copied! Paste it somewhere safe (like a note to yourself).')}catch(e){prompt('Copy this backup code:',c)}};
+$('rsBtn').onclick=()=>{const c=prompt('Paste your backup code:');if(!c)return;if(restoreCode(c)){alert('Restored! 🎉');location.reload()}else alert('That code did not work. Nothing was changed.')};
 if(WHO&&PROF[WHO]&&NAMES[WHO]){loadProfile(WHO);go('home')}else showWho();
 
 // ================= install card =================
