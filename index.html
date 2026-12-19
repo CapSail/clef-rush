@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b1330">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clef Rush">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Clef Rush</title>
+<style>
+:root{--bg:#1b1330;--bg2:#2a1d4a;--card:#33245a;--ink:#fff7e8;--dim:#b9a9d9;--gold:#ffcf4a;--good:#5ee3a1;--bad:#ff6b81;--paper:#fff7e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 50% 0%,#3b2770 0%,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+.screen{display:none;flex:1;flex-direction:column;min-height:0}
+.screen.on{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:34px;margin:18px 0 2px;letter-spacing:.5px}
+h1 span{color:var(--gold)}
+.sub{color:var(--dim);margin:0 0 14px;font-size:14px}
+.levels{flex:1;overflow:auto;display:grid;gap:10px;padding-bottom:12px}
+.lv{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;border:0;color:var(--ink);text-align:left;font:inherit;box-shadow:0 3px 0 #0003}
+.lv:active{transform:translateY(2px);box-shadow:none}
+.lv .n{width:38px;height:38px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.lv b{display:block;font-size:16px}
+.lv small{color:var(--dim)}
+.lv .st{margin-left:auto;color:var(--gold);letter-spacing:2px;font-size:15px;flex:none}
+.lv.locked{opacity:.4}
+.lv.locked .st{color:var(--dim)}
+.top{display:flex;align-items:center;gap:10px;margin:10px 0 6px}
+.icon{background:#ffffff14;border:0;color:var(--ink);width:40px;height:40px;border-radius:12px;font-size:18px}
+.hearts{font-size:18px;letter-spacing:2px}
+.score{margin-left:auto;font-weight:800;font-size:20px}
+.combo{color:var(--gold);font-weight:800;min-width:46px;text-align:right}
+.bar{height:6px;background:#ffffff14;border-radius:4px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff9a4a);transition:width .25s}
+.timer{height:4px;background:#ffffff10;border-radius:4px;overflow:hidden;margin-bottom:10px}
+.timer i{display:block;height:100%;width:100%;background:var(--good)}
+.stage{position:relative;background:var(--paper);border-radius:20px;box-shadow:0 8px 30px #0006;flex:1;min-height:180px;max-height:300px;display:grid;place-items:center;overflow:hidden}
+.stage svg{width:100%;height:100%}
+.stage.good{animation:good .35s}
+.stage.bad{animation:shake .35s}
+@keyframes good{50%{box-shadow:0 0 0 6px var(--good),0 8px 30px #0006}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.msg{height:34px;display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--dim)}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:clamp(130px,24vh,190px);margin-bottom:12px;position:relative}
+.key{background:linear-gradient(#fffdf7,#ece3d0);border:0;border-radius:0 0 12px 12px;box-shadow:inset 0 -6px 0 #d6c9ad,0 3px 0 #0005;color:#2a1d4a;font:800 22px system-ui;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+.key:active,.key.hit{transform:translateY(3px);box-shadow:inset 0 -2px 0 #d6c9ad}
+.key.ok{background:linear-gradient(#c8ffe3,var(--good))}
+.key.no{background:linear-gradient(#ffd0d8,var(--bad))}
+.keys.nolabel .key span{opacity:0}
+.blk{position:absolute;top:0;width:calc(100%/7*.6);height:58%;background:linear-gradient(#3a3350,#151020);border-radius:0 0 7px 7px;pointer-events:none;box-shadow:0 3px 0 #0006}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:auto 0;box-shadow:0 8px 30px #0005}
+.card h2{margin:0 0 6px;font-size:24px}
+.card p{color:var(--dim);margin:6px 0 12px;line-height:1.45}
+.mn{font-size:20px;font-weight:800;color:var(--gold);margin:8px 0}
+.mini{background:var(--paper);border-radius:14px;height:150px;margin:10px 0}
+.mini svg{width:100%;height:100%}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:800 18px system-ui;background:var(--gold);color:#2a1d4a;box-shadow:0 4px 0 #b88a12;margin-top:10px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a12}
+.btn.ghost{background:#ffffff14;color:var(--ink);box-shadow:none}
+.big{font-size:64px;text-align:center;margin:6px 0;color:var(--gold);letter-spacing:6px}
+.center{text-align:center}
+.pop{position:absolute;font-weight:900;font-size:26px;color:var(--good);pointer-events:none;animation:pop .7s ease-out forwards}
+@keyframes pop{to{transform:translateY(-50px);opacity:0}}
+#install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:496px;margin:0 auto;background:#fff7e8;color:#2a1d4a;border-radius:18px;padding:14px 44px 14px 14px;box-shadow:0 10px 40px #000a;display:none;z-index:9;animation:fade .3s}
+#install b{display:block;font-size:16px}
+#install small{display:block;margin-top:4px;line-height:1.4}
+#install .x{position:absolute;right:8px;top:8px;border:0;background:none;font-size:22px;color:#2a1d4a}
+#install .btn{margin-top:10px;padding:12px}
+.foot{color:var(--dim);font-size:12px;text-align:center;padding:4px 0 10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <h1>Clef <span>Rush</span></h1>
+    <p class="sub">Learn to read music, one note at a time. <span id="totalStars"></span></p>
+    <div class="levels" id="levels"></div>
+    <div class="foot">Sound on 🔊 &nbsp;·&nbsp; Streak: <b id="dayStreak">0</b> days</div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="screen" id="learn">
+    <div class="top"><button class="icon" data-go="home">✕</button></div>
+    <div class="card">
+      <h2 id="lTitle"></h2>
+      <p id="lText"></p>
+      <div class="mn" id="lMn"></div>
+      <div class="mini" id="lStaff"></div>
+      <p style="margin:0;font-size:13px">Tap a note on the staff to hear it.</p>
+      <button class="btn" id="startBtn">Play ▶</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="screen" id="play">
+    <div class="top">
+      <button class="icon" id="quit">✕</button>
+      <div class="hearts" id="hearts"></div>
+      <div class="combo" id="combo"></div>
+      <div class="score" id="score">0</div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="timer"><i id="timer"></i></div>
+    <div class="stage" id="stage"></div>
+    <div class="msg" id="msg">What note is this?</div>
+    <div class="keys" id="keys"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="result">
+    <div class="card center">
+      <h2 id="rTitle"></h2>
+      <div class="big" id="rStars"></div>
+      <p id="rText"></p>
+      <button class="btn" id="nextBtn">Next level ▶</button>
+      <button class="btn ghost" id="againBtn">Play again</button>
+      <button class="btn ghost" data-go="home">Levels</button>
+    </div>
+  </section>
+</div>
+
+<div id="install">
+  <button class="x" id="instX" aria-label="Close">×</button>
+  <b>🎼 Get Clef Rush as an app</b>
+  <small id="instText"></small>
+  <button class="btn" id="instBtn" style="display:none">Install</button>
+</div>
+
+<script>
+// ---------- music model ----------
+const L = ['C','D','E','F','G','A','B'], SEMI=[0,2,4,5,7,9,11];
+const dnum = (n)=>{ const m=n.match(/^([A-G])(\d)$/); return +m[2]*7+L.indexOf(m[1]); };
+const name = (d)=>L[d%7]+Math.floor(d/7);
+const midi = (d)=>12*(Math.floor(d/7)+1)+SEMI[d%7];
+const range=(a,b)=>{const o=[];for(let d=dnum(a);d<=dnum(b);d++)o.push(name(d));return o};
+const BASE={treble:dnum('E4'),bass:dnum('G2')}; // bottom line
+
+const LEVELS=[
+ {t:'Treble lines',c:'treble',n:['E4','G4','B4','D5','F5'],mn:'Every Good Boy Does Fine',
+  x:'The <b>treble clef</b> 𝄞 is for higher notes (right hand on piano). Its five lines, bottom to top, are E G B D F.'},
+ {t:'Treble spaces',c:'treble',n:['F4','A4','C5','E5'],mn:'F A C E — spells FACE',
+  x:'The four spaces between the treble lines, bottom to top, spell a word: F A C E.'},
+ {t:'Whole treble staff',c:'treble',n:range('E4','F5'),mn:'Lines EGBDF · Spaces FACE',
+  x:'Now lines and spaces mixed. Notes go up the alphabet one step at a time: line, space, line, space… and after G comes A again.'},
+ {t:'Middle C & friends',c:'treble',n:range('C4','A5'),mn:'Short lines = ledger lines',
+  x:'Notes can sit above or below the staff on short <b>ledger lines</b>. Middle C is the note on one ledger line below the treble staff.'},
+ {t:'Bass lines',c:'bass',n:['G2','B2','D3','F3','A3'],mn:'Good Boys Do Fine Always',
+  x:'The <b>bass clef</b> 𝄢 is for lower notes (left hand). Its two dots hug the F line. Lines, bottom to top: G B D F A.'},
+ {t:'Bass spaces',c:'bass',n:['A2','C3','E3','G3'],mn:'All Cows Eat Grass',
+  x:'The four bass spaces, bottom to top: A C E G.'},
+ {t:'Whole bass staff',c:'bass',n:range('G2','A3'),mn:'Lines GBDFA · Spaces ACEG',
+  x:'Bass lines and spaces mixed together. Same alphabet trick: each step up is the next letter.'},
+ {t:'Bass ledger lines',c:'bass',n:range('E2','C4'),mn:'Middle C sits ABOVE the bass staff',
+  x:'Middle C again! On the bass clef it sits on one ledger line <b>above</b> the staff. It is the same key on the piano.'},
+ {t:'Grand staff mix',c:'mix',n:null,mn:'Check the clef first!',
+  x:'Both clefs, shuffled. Look at the clef before the note: the same spot means different notes in treble and bass.'},
+ {t:'No labels (pro)',c:'mix',n:null,mn:'The keys lose their letters',
+  x:'Same mix, but the piano keys have no letters. Find the note on the keyboard by feel: C is just left of the two black keys.',nolabel:true},
+];
+LEVELS[8].n=LEVELS[9].n=null;
+const pool=(lv)=> lv.c==='mix' ? [...range('C4','A5').map(n=>['treble',n]),...range('E2','C4').map(n=>['bass',n])] : lv.n.map(n=>[lv.c,n]);
+
+// ---------- save ----------
+const S=JSON.parse(localStorage.getItem('clefrush')||'{}');
+S.stars=S.stars||{}; S.miss=S.miss||{}; S.days=S.days||[];
+const save=()=>localStorage.setItem('clefrush',JSON.stringify(S));
+function markDay(){const t=new Date().toISOString().slice(0,10); if(!S.days.includes(t)){S.days.push(t);S.days=S.days.slice(-60);save();}}
+function streak(){let n=0,d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===new Date().toISOString().slice(0,10)){d.setDate(d.getDate()-1)}else break;}return n}
+
+// ---------- audio ----------
+let AC;
+function tone(m,dur=.5,type='triangle',vol=.25){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
+const buzz=(ms)=>navigator.vibrate&&navigator.vibrate(ms);
+function chord(ms){ms.forEach((m,i)=>setTimeout(()=>tone(m,.6),i*110))}
+
+// ---------- staff drawing ----------
+function yOf(clef,n){return 130-(dnum(n)-BASE[clef])*10}
+function staffSVG(clef,notes,opts={}){
+  const W=opts.w||300,x0=70;let s=`<svg viewBox="0 0 ${W} 180" xmlns="http://www.w3.org/2000/svg">`;
+  for(let i=0;i<5;i++)s+=`<line x1="10" x2="${W-10}" y1="${50+i*20}" y2="${50+i*20}" stroke="#2a1d4a" stroke-width="2"/>`;
+  s+= clef==='treble' ? `<text x="14" y="138" font-size="112" fill="#2a1d4a" font-family="'Noto Music','Segoe UI Symbol','Apple Symbols',serif">𝄞</text>`
+                      : `<text x="16" y="112" font-size="74" fill="#2a1d4a" font-family="'Noto Music','Segoe UI Symbol','Apple Symbols',serif">𝄢</text>`;
+  const step=notes.length>1?(W-x0-30)/(notes.length-1):0;
+  notes.forEach((n,i)=>{const x=notes.length>1?x0+20+i*step:W/2+20,y=yOf(clef,n),col=opts.color&&opts.color[i]||'#2a1d4a';
+    for(let ly=150;ly<=y;ly+=20)s+=`<line x1="${x-17}" x2="${x+17}" y1="${ly}" y2="${ly}" stroke="#2a1d4a" stroke-width="2"/>`;
+    for(let ly=30;ly>=y;ly-=20)s+=`<line x1="${x-17}" x2="${x+17}" y1="${ly}" y2="${ly}" stroke="#2a1d4a" stroke-width="2"/>`;
+    const up=y>90;s+=`<g data-n="${n}" data-c="${clef}" style="cursor:pointer"><rect x="${x-18}" y="${y-30}" width="36" height="60" fill="transparent"/>`;
+    s+=`<line x1="${up?x+9:x-9}" x2="${up?x+9:x-9}" y1="${y}" y2="${up?y-60:y+60}" stroke="${col}" stroke-width="2.5"/>`;
+    s+=`<ellipse cx="${x}" cy="${y}" rx="10.5" ry="7.5" transform="rotate(-22 ${x} ${y})" fill="${col}"/>`;
+    if(opts.labels)s+=`<text x="${x}" y="${up?y+30:y-22}" text-anchor="middle" font-weight="800" font-size="16" fill="#c0392b">${n[0]}</text>`;
+    if(opts.reveal)s+=`<text x="${x+30}" y="${y+6}" font-weight="900" font-size="22" fill="${col}">${opts.reveal}</text>`;
+    s+=`</g>`});
+  return s+'</svg>';
+}
+
+// ---------- screens ----------
+const $=(id)=>document.getElementById(id);
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); if(id==='home')renderHome();}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+function unlocked(i){return i===0||(S.stars[i-1]||0)>0}
+function renderHome(){
+  const box=$('levels');box.innerHTML='';let tot=0;
+  LEVELS.forEach((lv,i)=>{const st=S.stars[i]||0;tot+=st;const b=document.createElement('button');b.className='lv'+(unlocked(i)?'':' locked');
+    b.innerHTML=`<div class="n">${unlocked(i)?i+1:'🔒'}</div><div><b>${lv.t}</b><small>${lv.c==='mix'?'Both clefs':lv.c==='treble'?'Treble clef':'Bass clef'}</small></div><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>`;
+    b.onclick=()=>{if(unlocked(i))openLearn(i);else{buzz(30);b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],200)}};box.appendChild(b)});
+  $('totalStars').textContent=`★ ${tot}/30`; $('dayStreak').textContent=streak();
+}
+
+let cur=0;
+function openLearn(i){cur=i;const lv=LEVELS[i];$('lTitle').textContent=`${i+1}. ${lv.t}`;$('lText').innerHTML=lv.x;$('lMn').textContent=lv.mn;
+  const c=lv.c==='mix'?'treble':lv.c, ns=lv.c==='mix'?['C4','G4','F5']:lv.n.slice(0,9);
+  $('lStaff').innerHTML=staffSVG(c,ns,{labels:true});
+  $('lStaff').querySelectorAll('g[data-n]').forEach(g=>g.onclick=()=>{tone(midi(dnum(g.dataset.n)));buzz(10)});
+  go('learn');}
+$('startBtn').onclick=()=>startGame(cur);
+
+// ---------- piano pad ----------
+const keys=$('keys');
+L.forEach((l,i)=>{const k=document.createElement('button');k.className='key';k.dataset.l=l;k.innerHTML=`<span>${l}</span>`;k.addEventListener('pointerdown',e=>{e.preventDefault();answer(l,k)});keys.appendChild(k)});
+[1,2,4,5,6].forEach(p=>{const b=document.createElement('div');b.className='blk';b.style.left=`calc(${p*100/7}% - ${100/7*.3}%)`;keys.appendChild(b)});
+
+// ---------- game ----------
+const ROUND=20; let G=null, tmr=null;
+function pick(){const p=pool(LEVELS[cur]);let w=p.map(([c,n])=>1+(S.miss[c+n]||0)*1.5);
+  for(let t=0;t<6;t++){let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while((r-=w[i])>0)i++;const q=p[i];if(!G.last||q[1]!==G.last[1]||p.length<3)return q;}return p[0];}
+function startGame(i){cur=i;G={i,q:0,ok:0,lives:3,score:0,combo:0,best:0,miss:0,lock:false,last:null};
+  keys.classList.toggle('nolabel',!!LEVELS[i].nolabel);markDay();go('play');next();}
+function hud(){$('hearts').textContent='❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives);$('score').textContent=G.score;
+  $('combo').textContent=G.combo>=3?`x${mult()}🔥`:'';$('prog').style.width=(G.q/ROUND*100)+'%';}
+const mult=()=>G.combo>=12?4:G.combo>=7?3:G.combo>=3?2:1;
+function next(){if(G.q>=ROUND||G.lives<=0)return finish();G.last=pick();G.lock=false;const[c,n]=G.last;
+  $('stage').innerHTML=staffSVG(c,[n]);$('msg').textContent=G.q===0?'What note is this? Tap the key.':'';keys.querySelectorAll('.key').forEach(k=>k.classList.remove('ok','no'));hud();
+  const T=Math.max(3500,8000-G.combo*350);G.t0=performance.now();G.T=T;clearInterval(tmr);
+  const bar=$('timer');tmr=setInterval(()=>{const f=1-(performance.now()-G.t0)/T;bar.style.width=Math.max(0,f*100)+'%';bar.style.background=f<.3?'var(--bad)':'var(--good)';if(f<=0){clearInterval(tmr);answer(null)}},50);}
+function answer(l,k){if(!G||G.lock)return;const[c,n]=G.last,right=n[0];G.lock=true;clearInterval(tmr);G.q++;
+  const st=$('stage');st.classList.remove('good','bad');void st.offsetWidth;
+  if(l===right){G.combo++;G.best=Math.max(G.best,G.combo);G.ok++;const speed=Math.max(0,1-(performance.now()-G.t0)/G.T);const pts=Math.round((10+20*speed)*mult());G.score+=pts;
+    S.miss[c+n]=Math.max(0,(S.miss[c+n]||0)-1);k&&k.classList.add('ok');st.classList.add('good');tone(midi(dnum(n)));buzz(12);
+    st.innerHTML=staffSVG(c,[n],{color:['#1e9e63'],reveal:right});popText('+'+pts,st);
+    $('msg').textContent=G.combo===3?'Combo x2! 🔥':G.combo===7?'x3! On fire!':G.combo===12?'x4!! Maestro!':['Nice!','Yes!','Got it!','Sweet!','👌'][G.q%5];
+    if(G.combo>0&&G.combo%5===0)setTimeout(()=>chord([60,64,67,72].map(m=>m+(G.combo%10?0:5))),150);
+    setTimeout(next,520);}
+  else{G.combo=0;G.lives--;G.miss++;S.miss[c+n]=(S.miss[c+n]||0)+2;k&&k.classList.add('no');keys.querySelector(`[data-l="${right}"]`).classList.add('ok');
+    st.classList.add('bad');tone(40,.25,'sawtooth',.12);setTimeout(()=>tone(midi(dnum(n))),280);buzz([60,40,60]);
+    st.innerHTML=staffSVG(c,[n],{color:['#d63a55'],reveal:right});$('msg').innerHTML=l?`That was <b style="color:var(--gold)">${right}</b> — ${hint(c,n)}`:`Too slow! It was <b style="color:var(--gold)">${right}</b>`;
+    setTimeout(next,1700);}
+  save();hud();}
+function hint(c,n){const d=dnum(n)-BASE[c];if(d<0||d>8)return 'ledger line note';const line=d%2===0,i=Math.floor(d/2);
+  if(c==='treble')return line?`line ${i+1} of E G B D F`:`space ${i+1} of F A C E`;return line?`line ${i+1} of G B D F A`:`space ${i+1} of A C E G`;}
+function popText(t,el){const p=document.createElement('div');p.className='pop';p.textContent=t;p.style.left='58%';p.style.top='30%';el.appendChild(p);}
+$('quit').onclick=()=>{clearInterval(tmr);G=null;go('home')};
+function finish(){clearInterval(tmr);const acc=G.ok/Math.max(1,G.q);const stars=G.lives<=0?0:G.miss===0?3:G.miss===1?2:1;
+  const prev=S.stars[G.i]||0;if(stars>prev)S.stars[G.i]=stars;save();
+  $('rTitle').textContent=stars?(stars===3?'Perfect! 🎉':'Level cleared!'):'Out of hearts 💔';
+  $('rStars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
+  $('rText').innerHTML=`${G.ok}/${G.q} right · score <b>${G.score}</b> · best combo ${G.best}<br>${stars?(stars<3?'Miss 0 for 3 stars.':'Flawless.'):'Notes you missed will show up more next time.'}`;
+  const nx=G.i+1<LEVELS.length&&unlocked(G.i+1);$('nextBtn').style.display=nx?'block':'none';
+  if(stars){chord([60,64,67,72,76]);buzz([20,40,20,40,60]);}go('result');}
+$('againBtn').onclick=()=>startGame(cur);
+$('nextBtn').onclick=()=>openLearn(cur+1);
+
+renderHome();
+
+// ---------- install card ----------
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);let deferred=null;
+const dismissed=+localStorage.getItem('clefrush_inst')||0;const canShow=!standalone&&Date.now()-dismissed>14*864e5;
+function showInstall(){if(!canShow)return;$('install').style.display='block';}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instText').textContent='Install it to your home screen: full screen, works offline.';$('instBtn').style.display='block';showInstall();});
+$('instBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('install').style.display='none';};
+$('instX').onclick=()=>{localStorage.setItem('clefrush_inst',Date.now());$('install').style.display='none';};
+if(ios&&canShow){$('instText').innerHTML='Tap the Share button <b>⬆︎</b> at the bottom of Safari, then <b>Add to Home Screen</b>.';setTimeout(showInstall,2500);}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
