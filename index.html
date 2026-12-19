@@ -212,6 +212,7 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-backg
 .pcard{display:flex;align-items:center;gap:16px;border:0;border-radius:24px;padding:22px 20px;color:#fff;text-align:left;font-weight:900;font-size:22px;box-shadow:0 6px 0 #0006,0 16px 40px #0005}
 .pcard .pe{font-size:44px}
 .pcard small{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:2px}
+.pcard{position:relative}.pcard .ed{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:12px;background:#ffffff26;display:grid;place-items:center;font-size:17px}
 .pcard.g{background:linear-gradient(135deg,#2c8a5a,#16392a)}
 .pcard.a{background:linear-gradient(135deg,#d9692a,#7a2e12)}
 .pcard:active{transform:translateY(4px)}
@@ -759,8 +760,11 @@ $('schoolBtn').onclick=()=>{tick();renderSchool();go('school')};
 $('readerBack').onclick=()=>{tick();renderSchool();go('school')};
 
 document.addEventListener('visibilitychange',()=>{if(!G)return;if(document.hidden)G.hid=performance.now();else if(G.hid){const d=performance.now()-G.hid;G.t0+=d;G.end+=d;G.hid=0}});
-function showWho(){document.querySelectorAll('.pcard').forEach(b=>{b.querySelector('.pn').textContent=NAMES[b.dataset.p]||'Tap to add your name'});go('whoScreen')}
-document.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(!NAMES[p]){const n=(prompt('Your name?')||'').trim().slice(0,16);if(!n)return;NAMES[p]=n;try{localStorage.setItem('clefrush_names',JSON.stringify(NAMES))}catch(e){}}
+function setName(p){const n=(prompt('Name for this player?',NAMES[p]||'')||'').trim().slice(0,16);if(!n)return false;NAMES[p]=n;try{localStorage.setItem('clefrush_names',JSON.stringify(NAMES))}catch(e){}return true}
+function showWho(){document.querySelectorAll('.pcard').forEach(b=>{b.querySelector('.pn').textContent=NAMES[b.dataset.p]||'Tap to add a name';
+  if(!b.querySelector('.ed')){const e=document.createElement('span');e.className='ed';e.textContent='✏️';e.setAttribute('role','button');e.setAttribute('aria-label','Edit name');
+    e.addEventListener('click',ev=>{ev.stopPropagation();if(setName(b.dataset.p)){tick();showWho()}});b.appendChild(e)}});go('whoScreen')}
+document.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(!NAMES[p]&&!setName(p))return;
   tick();loadProfile(p);go('home')});
 $('whoBtn').onclick=()=>{tick();showWho()};
 $('bkBtn').onclick=async()=>{save();const c=backupCode();try{await navigator.clipboard.writeText(c);alert('Backup copied! Paste it somewhere safe (like a note to yourself).')}catch(e){prompt('Copy this backup code:',c)}};
